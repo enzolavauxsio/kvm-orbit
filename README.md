@@ -1,5 +1,7 @@
 # KVM Orbit
 
+Version candidate **1.0.0-rc.1**. La vidéo de présentation reste à fournir. [Historique des versions](CHANGELOG.md)
+
 Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM, réalisée pour le parcours A du TP final « Développement d’une solution basée sur KVM ».
 
 Équipe composée d’Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT. Chaque membre a travaillé avec son outil IA et partagé ses livrables pour l’intégration.

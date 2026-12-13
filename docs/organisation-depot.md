@@ -7,6 +7,8 @@ Le dépôt privé `enzolavauxsio/kvm-orbit` est publié sur la branche principal
 ```text
 kvm-orbit/
 ├── README.md
+├── VERSION
+├── CHANGELOG.md
 ├── .gitignore
 ├── .env.example
 ├── backend/
@@ -59,4 +61,4 @@ Pour le formateur, transmettre l’URL et une invitation GitHub acceptée avant 
 
 ## État de cette révision documentaire
 
-La révision est préparée sur une branche `codex/` et présentée en pull request pour validation. Le code et les données de l’hôte ne sont pas déployés à cette étape. Le [rapport d’audit](audit-documentation.md) recense les modifications et les validations restantes.
+La révision documentaire est réunie avec les sources publiées dans `main`. Le fichier `VERSION` identifie l’état candidat `1.0.0-rc.1` et `CHANGELOG.md` décrit son périmètre. La vidéo reste à fournir. Le [rapport d’audit](audit-documentation.md) recense les modifications et les validations restantes.
