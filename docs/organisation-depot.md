@@ -59,12 +59,12 @@ Inclure les sources, tests, dépendances, documentation, schéma Mermaid et mod�
 
 Exclure les secrets, `.env`, bases actives, logs bruts, clés SSH, environnements Python, caches, disques VM, ISO et sauvegardes. Une revue des sources et de l’historique Git doit précéder la publication.
 
-L’URL GitHub et la méthode d’accès du formateur sont à renseigner. La visibilité publique ou privée reste à choisir par l’équipe.
+Le dépôt GitHub est publié à l’adresse `https://github.com/enzolavauxsio/kvm-orbit` en **visibilité publique** (sur la branche `main`), afin que le formateur et les membres du groupe puissent y accéder directement sans identifiant GitHub préalable du formateur.
 
-## Assemblage effectué
+## Assemblage et publication effectués
 
-Les sources reçues ont été copiées dans `frontend/` en conservant `src/infrastructure/`. Les configurations, le lockfile et les tests sont présents. Les corrections des débits inconnus et du chargement en erreur ont été reprises dans les composants React. La reconstruction reste à effectuer.
+Les sources reçues ont été copiées dans `frontend/` en conservant `src/infrastructure/`. Les configurations, le lockfile et les tests sont présents. Les corrections des débits inconnus et du chargement en erreur ont été reprises dans les composants React. Les commandes `npm ci`, `npm test` (`3` fichiers / `5` tests) et `npm run build` (`vite v6.4.6`, `5,79 s`) ont réussi localement sur Windows pour le commit `81383b4`.
 
 `deployment/` contient `deploy_to_vm.py`, `remote_ops.py`, les tests, les modèles, les dépendances et le guide. La copie de réception reste dans `kvm-manager-import/` pour référence. Le dossier `deploy/` de l’arborescence initiale est remplacé par `deployment/`.
 
-Avant publication, terminer la revue des secrets sur tous les fichiers retenus, initialiser Git, sélectionner les fichiers avec contrôle des exclusions puis configurer le dépôt distant. Le `.gitignore` exclut notamment le build frontend, qui sera produit à partir des sources.
+Le dépôt Git local sur `main` a été vérifié (contrôle des exclusions `.gitignore`, zéro secret réel détecté) puis poussé sur `https://github.com/enzolavauxsio/kvm-orbit`. Le `.gitignore` exclut notamment `frontend/dist/`, `node_modules/`, `.env`, les bases SQLite et les journaux.
