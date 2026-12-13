@@ -1,6 +1,8 @@
-# Guide de transfert — Frontend KVM Orbit & Déploiement
+# Compte rendu historique de transfert — Frontend et déploiement
 
-Ce répertoire (`/home/tp/kvm-manager-import/`) contient une copie propre et prête pour comparaison/intégration GitHub du frontend React/TypeScript et des fichiers de déploiement issus du poste Windows (`C:\Users\enlav\.gemini\antigravity\scratch\kvm-manager`).
+Ce document décrit l’étape de réception antérieure à la réunion et à la publication des sources. L’état actuel est décrit dans [l’organisation du dépôt](organisation-depot.md). Les résultats ci-dessous sont rapportés par Antigravity pour cette étape.
+
+Le répertoire de réception (`/home/tp/kvm-manager-import/`) contenait une copie propre et prête pour comparaison/intégration GitHub du frontend React/TypeScript et des fichiers de déploiement issus du poste Windows (`C:\Users\enlav\.gemini\antigravity\scratch\kvm-manager`).
 
 ---
 
@@ -31,9 +33,9 @@ Ce répertoire (`/home/tp/kvm-manager-import/`) contient une copie propre et pr�
 
 ### `deployment/`
 - `deploy_to_vm.py` : script de déploiement via SSH/SFTP (`paramiko` + `tarfile`), configurant `systemd` (`kvm-orbit.service`) et Nginx.
-  - Note : `deploy_to_vm.py` importe `app.config.get_settings` depuis `backend/app/config.py` (déjà présent dans `/home/tp/kvm-manager/backend/app/config.py`).
+  - Note : `deploy_to_vm.py` dans la première version importait `app.config.get_settings` depuis `backend/app/config.py` (déjà présent dans `/home/tp/kvm-manager/backend/app/config.py`).
 - `requirements-deploy.txt` : dépendances Python spécifiques à `deploy_to_vm.py` (`paramiko`, `pydantic`, `pydantic-settings`).
-- `.env.example` : exemple de variables attendues par `deploy_to_vm.py` (valeurs fictives).
+- `.env.example` : exemple de variables de la première version. La version publiée utilise `deployment/.env.deploy.example`, exemple des variables attendues par `deploy_to_vm.py` (valeurs fictives).
 
 ### Éléments exclus
 - `node_modules/`, `dist/`, `tsconfig.tsbuildinfo`, caches (`.vite/`, `__pycache__/`, `.pytest_cache/`), fichiers `.env` réels et secrets.
@@ -58,11 +60,15 @@ npm run build
 npm test
 ```
 
-*(Note pour déploiement via `deployment/deploy_to_vm.py` : `npm run build` doit être exécuté au préalable pour générer `frontend/dist/`.)*
+La version révisée du script lance la préparation frontend par défaut. Le build préalable décrit ici concernait la version initiale. Voir le [guide courant](../deployment/GUIDE_DEPLOIEMENT_COMPLET.md).
 
 ---
 
 ## 4. État Git & Modifications locales
 
 - **Historique Git Windows** : le dossier source Windows (`C:\Users\enlav\.gemini\antigravity\scratch\kvm-manager`) ne possède **aucun dossier `.git`**, **aucun historique Git** et **aucun dépôt distant (`remote`)** configuré.
-- **Modifications locales inachevées** : **aucune**. L'ensemble du code local est propre et validé avant transfert (`npm test` : `5/5` tests Vitest passés, `npm run build` : `tsc -b && vite build` OK, `pytest` backend local : `27/27` passés).
+- **État local déclaré au transfert** : Antigravity indiquait un code local prêt au transfert (`npm test` : `5/5` tests Vitest passés, `npm run build` : `tsc -b && vite build` OK, `pytest` backend local : `27/27` passés).
+
+## Évolution ultérieure
+
+Les sources ont été réunies avec Infrastructure sur Ubuntu puis publiées dans le dépôt GitHub privé. Le dossier Windows historique sans `.git` décrit ci-dessus correspond à l’étape du transfert. Le nouveau dossier préparé pour publication et le dépôt distant constituent l’étape suivante. Les résultats 5/5 et 27/27 ne certifient pas la version finale assemblée.

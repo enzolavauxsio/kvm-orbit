@@ -1,46 +1,51 @@
 # Exigences et validation
 
-État au 13 décembre 2026. Les références aux tests identifient les fichiers existants. Leur présence ne signifie pas que tous les tests ont été exécutés sur la version actuelle.
+Revue documentaire du 13 décembre 2026 à partir du sujet fourni, de la version publiée et des résultats historiques. Aucun test applicatif ni déploiement n’a été exécuté pendant cette revue. Un fichier de test présent constitue une preuve de couverture prévue. Les résultats d’exécution sont rattachés à leur contexte ci-dessous.
 
-| Exigence du TP | Réalisation ou preuve disponible | État documentaire |
+## Matrice du sujet
+
+| Exigence | Éléments du dépôt | État et preuve attendue |
 | --- | --- | --- |
-| Interface utilisable | Frontend principal et `frontend/src/infrastructure/` | Contrôle navigateur Infrastructure rapporté dans l’historique |
-| Actions réelles sur la virtualisation | Pilote libvirt et services Infrastructure | Essais réels temporaires rapportés |
-| Authentification et permissions | `backend/app/auth.py`, tests `test_auth_rbac.py` | Code présent, validation actuelle non relancée |
-| Opérations sensibles et erreurs | Validations, confirmations, verrou et mécanismes de retour arrière | Scénario filmé à préparer |
-| Journalisation | Audit et journaux applicatifs | Extrait réel anonymisé à collecter |
-| Conservation des configurations | SQLite, libvirt et état du helper | Architecture décrite |
-| Stockage, réseau et snapshots | Routeurs et tests dédiés | Preuves de démonstration à sélectionner |
-| Tests et documentation | `backend/tests/` et présents documents | Rédaction initiale, compléments identifiés |
-| Fonction avancée | Provisioning Cloud-Init et supervision | Fonction à mettre en avant proposée |
-| Composants réutilisés et contribution | Architecture et contributions | Répartition individuelle attendue |
-| Code source complet | Backend présent, frontend principal déclaré sur Windows | Transfert et réconciliation nécessaires |
-| Bilan IA et dépenses | `bilan-ia.md` | Données financières incomplètes |
-| Vidéo et accès GitHub | Plan de vidéo et structure de dépôt | Livrables à produire |
+| Parcours A, gestion réelle de VM | `backend/app/drivers/`, routeurs VM et Infrastructure | Essais réels temporaires rapportés dans l’historique ; démonstration finale à enregistrer |
+| Authentification et permissions | `backend/app/auth.py`, `backend/tests/test_auth_rbac.py` | Code présent ; validation sur la version remise à archiver |
+| Création, démarrage, arrêt et suppression | Routeur VM, pilotes et `test_vms.py` | Fonctionnement historique rapporté ; scénario final à sélectionner |
+| Stockage, réseau et snapshots | Routeurs dédiés, tests réseau/stockage et snapshots | Sources présentes ; captures et résultats de démonstration à archiver |
+| Interface utilisable | Sources React, tests frontend et Infrastructure | Contrôle navigateur Infrastructure historique ; version réunie à confirmer |
+| Erreurs et opérations sensibles | Schémas, contrôles de rôles, confirmations et retours arrière | Scénario d’erreur volontaire à enregistrer |
+| Journalisation et persistance | Audit, SQLite, définitions libvirt et état du helper | Extrait réel anonymisé demandé par le sujet à fournir |
+| Tests et documentation | `backend/tests/`, tests frontend, tests de déploiement et documents | Sources inspectées ; plusieurs résultats rapportés selon la version |
+| Fonctionnalité avancée | Provisioning Cloud-Init, supervision et réseau avancé | Déploiement automatisé proposé pour la vidéo, choix à confirmer |
+| Composants réutilisés et contributions | Architecture et contributions | Trois membres et rôles renseignés, confirmation individuelle attendue |
+| Code source et configurations | Backend, frontend réuni, scripts et modèles | Présence contrôlée sur GitHub ; installation vierge à valider |
+| Bilan IA | Outils, agents, méthode documentaire, source du plugin | Montants, modèles complets et consommations non disponibles |
+| Vidéo de 15 minutes maximum | Déroulé dans `video.md` | Vidéo à fournir, chaque membre doit intervenir |
+| Dépôt accessible au formateur | Dépôt privé publié | Invitation et accès du formateur à confirmer |
 
-## Résultats rapportés dans l’historique
+## Résultats disponibles
 
-Une exécution antérieure de la suite backend a été rapportée avec 35 tests réussis. Des essais réels ont porté sur des réseaux temporaires, réservations, redirections, une VM arrêtée à plusieurs NIC et disques, un agrandissement de disque et un retour arrière manuel de bridge. Un contrôle navigateur a couvert les écrans Infrastructure. Les résultats sont rapportés depuis la conversation ; les sorties complètes ne sont pas archivées dans ce dossier.
+| Référence | Contexte | Résultat disponible | Portée |
+| --- | --- | --- | --- |
+| V-01 | Ancien frontend Windows avant réunion | 5 tests frontend et build réussis selon le transfert | Résultat rapporté par Antigravity sur cette étape |
+| V-02 | Backend Windows avant réunion | 27 tests réussis selon le transfert | Version locale historique |
+| V-03 | Backend Ubuntu, étape Infrastructure | 35 tests réussis selon l’historique de conversation | Sortie complète et commit non archivés dans le dépôt |
+| V-04 | Tests libvirt temporaires Infrastructure | Réseaux, réservations, redirection, VM arrêtée multi-NIC, disques et retour arrière manuel de bridge rapportés réussis | Ressources temporaires, connectivité externe non couverte |
+| V-05 | Contrôle navigateur Infrastructure | Écrans, formulaires et navigation rapportés vérifiés | Version déployée à cette étape |
+| V-06 | Tests de déploiement révisé | 14 tests simulés réussis sur Windows et Ubuntu selon `COMPTE_RENDU_REVUE.md` | Mocks, dossiers temporaires, liens POSIX sur Ubuntu |
+| V-07 | Corrections de topologie | Syntaxe Python et représentation des débits inconnus contrôlées dans l’historique | Tests ciblés antérieurs interrompus sans résultat, validation réelle restante |
+| V-08 | Audit documentaire courant | Sources référencées et documents relus, liens locaux contrôlés | Revue statique documentaire, sans déploiement |
 
-La dernière revue ciblée de topologie a interrompu deux tests qui ne terminaient pas. Après correction, des contrôles de syntaxe Python et de représentation des débits inconnus ont réussi. La suite actuelle complète et la topologie déployée restent à vérifier.
+Ces nombres décrivent des suites et des versions différentes. Ils ne doivent pas être additionnés comme un total de tests de la version finale. Un résultat récent de reconstruction de la copie assemblée doit mentionner commit, environnement, commande, date et sortie.
 
 ## Scénario d’erreur volontaire proposé
 
-Dans un réseau de démonstration dédié, saisir une plage DHCP extérieure au sous-réseau. Montrer la validation reçue et vérifier qu’aucun réseau invalide n’a été créé. Capturer l’état avant, le message exact et l’état après. Ce scénario est proposé pour la vidéo et reste à exécuter sur la version présentée.
+Utiliser un réseau de démonstration dédié. Saisir une plage DHCP extérieure au sous-réseau, montrer le message de validation puis vérifier qu’aucun réseau invalide n’a été créé. Capturer l’état avant, l’erreur exacte et l’état après. Le scénario est à exécuter sur la version filmée.
 
-## Pièces à collecter
+## Validations restantes
 
-- Sortie datée des tests choisis avec version du code et environnement.
-- Captures ou séquences de démonstration sur des ressources temporaires.
-- Extrait réel de journal d’une opération, anonymisé et conservé dans un fichier Markdown.
-- Résultat du scénario d’erreur volontaire.
+- Résultats de construction et de tests du commit remis, à recueillir auprès d’Antigravity ou à produire dans l’environnement approprié.
+- Fonctionnement réel de la topologie corrigée, du Guest Agent réseau et de la connectivité bridge/VLAN externe.
+- Cycle réel d’installation, mise à jour et retour arrière du script, notamment lecture du `.env` et première migration.
+- Extrait réel de journal anonymisé et vidéo.
+- Accès du formateur et confirmation des contributions et coûts.
 
-L’extrait devra préserver les champs utiles au diagnostic et retirer les identifiants sensibles, secrets et données personnelles inutiles. Aucun exemple fictif n’est présenté comme preuve.
-
-## Mise à jour après assemblage des sources
-
-Les sources frontend signalées sur Windows ont été reçues puis réunies dans le projet Ubuntu avec les configurations de construction et les tests. Les corrections de topologie ont été reportées dans les sources React. Les mentions antérieures de transfert attendu décrivent l’état précédant cet assemblage.
-
-La version corrigée du script de déploiement est retenue par décision de l’équipe pour la préparation du dépôt. Les livrables se trouvent dans `deployment/`. Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. La revue statique Codex a relevé deux limites résiduelles, la reprise automatique d’un verrou expiré et la transition initiale des dossiers actifs vers les releases. Ces limites sont acceptées pour poursuivre la préparation et restent à traiter dans les validations opérationnelles.
-
-Aucun déploiement réel n’a été exécuté pendant l’assemblage. La copie réunie n’a pas été reconstruite. Node.js/npm sont absents de l’environnement de contrôle et la racine dispose d’environ 134 Mo libres au contrôle du 13 décembre 2026.
+La revue actuelle ne modifie pas l’environnement actif. Les validations opérationnelles sont décrites pour une exécution ultérieure autorisée. [Détail des limites](historique-et-limites.md)

@@ -1,6 +1,6 @@
 # Préparation de la vidéo
 
-Durée maximale imposée par le sujet, 15 minutes. Déroulé proposé de 14 minutes 30 secondes, laissant une marge de 30 secondes. Attribution des interventions à compléter après répartition des tâches. Chaque membre doit prendre la parole.
+Durée maximale imposée par le sujet, 15 minutes. Déroulé proposé de 14 minutes 30 secondes, laissant une marge de 30 secondes. Attribution des interventions à confirmer par les trois membres à partir des contributions renseignées. Chaque membre doit prendre la parole.
 
 | Temps | Contenu | Intervenant |
 | --- | --- | --- |
@@ -14,4 +14,8 @@ Durée maximale imposée par le sujet, 15 minutes. Déroulé proposé de 14 minu
 
 La démonstration doit utiliser des ressources dédiées et montrer le résultat des actions dans l’environnement de virtualisation. Préparer les ressources avant l’enregistrement afin de tenir la durée.
 
-URL de la vidéo, non disponible. URL du dépôt et accès du formateur, à compléter. Vérifier la lisibilité des écrans et l’absence de secrets dans les séquences enregistrées.
+URL de la vidéo, non disponible. Le dépôt privé est publié et l’accès du formateur reste à confirmer. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
+
+ Vérifier la lisibilité des écrans et l’absence de secrets dans les séquences enregistrées.
+
+Les contributions à présenter couvrent le travail avec Codex sur Ubuntu pour Ahmed, le travail avec Antigravity sur les sources et le déploiement pour Enzo, et les idées, prompts et préparation documentaire avec Claude pour Suzy. Expliquer le rôle de Project Documentation OS dans la rédaction et la revue. Les coûts inconnus doivent être présentés comme non disponibles.

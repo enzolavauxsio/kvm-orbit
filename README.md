@@ -1,41 +1,56 @@
 # KVM Orbit
 
-Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM. Projet du parcours A du TP final « Développement d’une solution basée sur KVM ».
+Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM, réalisée pour le parcours A du TP final « Développement d’une solution basée sur KVM ».
 
-Équipe composée de ENZO LAVAUX, Suzy LANDOU DUSSAINT et Ahmed Ben othmene.
+Équipe composée d’Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT. Chaque membre a travaillé avec son outil IA et partagé ses livrables pour l’intégration.
 
-Documentation initiale du 13 décembre 2026, à compléter avec la répartition des tâches, les données financières et les preuves finales de démonstration.
+Le dépôt privé est publié sur GitHub. Les sources backend, frontend et Infrastructure, les tests, les modèles de configuration et les scripts de déploiement y sont réunis. L’accès du formateur reste à organiser. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
 
-## Lire le projet
+## Documentation
 
-- [Rapport suivant le sujet du TP](docs/rapport-tp.md)
-- [Architecture et composants](docs/architecture.md)
+- [Rapport suivant la structure du TP](docs/rapport-tp.md)
+- [Architecture et composants réutilisés](docs/architecture.md)
 - [Installation, configuration et exploitation](docs/installation-exploitation.md)
-- [Exigences et validation](docs/exigences-validation.md)
+- [Exigences et preuves de validation](docs/exigences-validation.md)
 - [Travaux réalisés et limites](docs/historique-et-limites.md)
-- [Contributions](docs/contributions.md)
-- [Bilan IA](docs/bilan-ia.md)
-- [Préparation du dépôt GitHub](docs/organisation-depot.md)
+- [Contributions individuelles](docs/contributions.md)
+- [Bilan IA et outil documentaire](docs/bilan-ia.md)
+- [Organisation du dépôt](docs/organisation-depot.md)
 - [Préparation de la vidéo](docs/video.md)
+- [Audit documentaire et validations attendues](docs/audit-documentation.md)
 
-## Dépendances et lancement
+## Dépendances et installation
 
-Le backend utilise Python, FastAPI, SQLAlchemy et les dépendances décrites dans `backend/requirements.txt`. Le mode réel nécessite libvirt et ses bindings Python, QEMU, les droits sur `qemu:///system` et un environnement de virtualisation fonctionnel. Les opérations du module Infrastructure utilisent également les outils décrits dans le guide d’exploitation.
+L’hôte cible utilise Linux, Python, libvirt/QEMU et, si disponible, l’accélération KVM. NetworkManager, les outils de stockage et le helper privilégié sont requis pour les fonctions Infrastructure concernées. Nginx et systemd correspondent au déploiement Ubuntu décrit.
 
-Sur l’installation Ubuntu existante, le service démarre depuis `backend/` avec cette commande.
+Le frontend utilise React/TypeScript et Vite. Les versions déclarées sur le poste de construction sont Node.js 22.23.2 et npm 10.9.8. Depuis `frontend/`, préparer le build avec les commandes suivantes.
 
 ```bash
-.venv/bin/uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
+npm ci
+npm test
+npm run build
 ```
 
-Cette commande sert à expliquer le point d’entrée. Le service systemd gère déjà le processus déployé. Les prérequis, variables et commandes de contrôle figurent dans le [guide](docs/installation-exploitation.md).
+Sur Ubuntu, depuis `backend/`, un environnement utilisant les bindings libvirt installés par le système peut être préparé ainsi.
 
-## État des sources
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c "import libvirt"
+```
 
-Les sources React/TypeScript transférées depuis Windows sont réunies avec le backend et l’extension Infrastructure. Les corrections de topologie ont été reprises dans les composants React et leurs types. Le frontend réuni reste à reconstruire et à vérifier.
+Configurer les variables locales selon le [guide d’installation](docs/installation-exploitation.md), puis lancer l’application complète depuis `backend/`.
 
-Le script retenu et son guide sont dans [deployment/](deployment/GUIDE_DEPLOIEMENT_COMPLET.md). La version a été acceptée par l’équipe pour préparer le dépôt. Le compte rendu rapporte 14 tests simulés réussis sur Windows et Ubuntu. Le cycle réel de déploiement reste à valider.
+```bash
+.venv/bin/python -m uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
+```
 
-Pour le frontend, depuis `frontend/`, utiliser `npm ci`, `npm test` puis `npm run build`. Le transfert indique Node.js 22.23.2 et npm 10.9.8 sur le poste d’origine. Ces commandes n’ont pas été exécutées sur la copie réunie.
+Le frontend compilé doit exister sous `frontend/dist/`. Le chargement de la page par FastAPI ajoute les ressources de `frontend/src/infrastructure/`. Les configurations d’environnement doivent être préparées avant ce lancement. Le chemin de la base doit être explicite.
 
-Le dépôt local est préparé pour GitHub avec un `.gitignore`. Son initialisation Git, l’URL distante et l’accès du formateur restent à établir. Les données applicatives et les secrets sont exclus par les règles de publication.
+## Déploiement et état des validations
+
+Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) décrit les commandes `install`, `update`, `status`, `rollback` et la simulation. La version a été retenue par l’équipe. Le compte rendu d’Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. Le cycle réel d’installation, mise à jour et retour arrière reste à valider.
+
+La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. La validation de la version assemblée doit être rattachée à un commit et à des sorties de tests archivées. [État des preuves](docs/exigences-validation.md)
+
+Les contributions déclarées sont renseignées. Les dépenses IA, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
