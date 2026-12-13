@@ -1,0 +1,267 @@
+#!/usr/bin/python3
+"""Root-owned, fixed-function host networking helper. Receives JSON on stdin."""
+import copy
+import fcntl
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import sys
+import time
+import uuid
+from xml.etree import ElementTree as ET
+
+STATE = Path("/var/lib/kvm-orbit-network")
+NM = "org.freedesktop.NetworkManager"
+BASE = "/org/freedesktop/NetworkManager"
+IFACE = r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,14}"
+
+
+def run(args, check=True):
+    return subprocess.run(args, check=check, text=True, capture_output=True, timeout=40)
+
+
+def load(name, default):
+    path = STATE / (name + ".json")
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def save(name, value):
+    path = STATE / (name + ".json")
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w") as f:
+        json.dump(value, f)
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.chmod(0o600)
+    os.replace(tmp, path)
+
+
+def manager():
+    import dbus
+    bus = dbus.SystemBus()
+    obj = bus.get_object(NM, BASE)
+    return bus, dbus.Interface(obj, NM), dbus.Interface(obj, "org.freedesktop.DBus.Properties")
+
+
+def checkpoint_status():
+    state = load("checkpoint", {"status": "none"})
+    if state["status"] == "pending":
+        _, _, props = manager()
+        if state["checkpoint"] not in [str(x) for x in props.Get(NM, "Checkpoints")]:
+            state["status"] = "rolled-back"
+            save("checkpoint", state)
+    return state
+
+
+def bridge_apply(p):
+    import dbus
+    bridge, uplink, vlan = p["bridge"], p.get("uplink", ""), p.get("vlan")
+    if not re.fullmatch(r"ko[a-zA-Z0-9_-]{1,12}", bridge) or Path("/sys/class/net", bridge).exists():
+        raise ValueError("Choose an unused bridge name beginning with ko.")
+    if uplink and (not re.fullmatch(IFACE, uplink) or not Path("/sys/class/net", uplink, "device").exists()):
+        raise ValueError("Choose an existing physical uplink.")
+    if vlan is not None and (not isinstance(vlan, int) or not 1 <= vlan <= 4094 or not uplink):
+        raise ValueError("Invalid VLAN configuration.")
+    bus, nm, props = manager()
+    if checkpoint_status()["status"] == "pending" or props.Get(NM, "Checkpoints"):
+        raise ValueError("Finish the pending NetworkManager checkpoint first.")
+    settings = dbus.Interface(bus.get_object(NM, BASE + "/Settings"), NM + ".Settings")
+    physical_devices = [nm.GetDeviceByIpIface(x.name) for x in Path("/sys/class/net").iterdir()
+                        if (x / "device").exists()]
+    if not physical_devices:
+        raise ValueError("No checkpoint-capable physical interface was found.")
+    if uplink and Path("/sys/class/net", uplink, "master").exists():
+        raise ValueError("This uplink already belongs to a bridge or bond.")
+    checkpoint = str(nm.CheckpointCreate(dbus.Array(physical_devices, signature="o"), dbus.UInt32(180), dbus.UInt32(2)))
+    profiles = []
+    def add(cfg):
+        path = settings.AddConnection(cfg)
+        profiles.append(str(path))
+        return path
+    def connection(name, kind, iface, master=None):
+        value = {"id": name, "uuid": str(uuid.uuid4()), "type": kind, "interface-name": iface,
+                 "autoconnect": False, "autoconnect-priority": dbus.Int32(100)}
+        if master:
+            value.update({"master": bridge, "slave-type": "bridge"})
+        return value
+    try:
+        uplink_settings = None
+        cfg = {"connection": connection("KVM Orbit " + bridge, "bridge", bridge),
+               "bridge": {"stp": True}, "ipv4": {"method": "disabled"}, "ipv6": {"method": "disabled"}}
+        if uplink and vlan is None:
+            dev = nm.GetDeviceByIpIface(uplink)
+            dprops = dbus.Interface(bus.get_object(NM, dev), "org.freedesktop.DBus.Properties")
+            active_path = dprops.Get(NM + ".Device", "ActiveConnection")
+            if str(active_path) == "/":
+                raise ValueError("Activate the uplink's existing connection before bridging it.")
+            active_props = dbus.Interface(bus.get_object(NM, active_path), "org.freedesktop.DBus.Properties")
+            old = dbus.Interface(bus.get_object(NM, active_props.Get(NM + ".Connection.Active", "Connection")), NM + ".Settings.Connection").GetSettings()
+            if "802-1x" in old:
+                raise ValueError("This authenticated uplink requires a bridge configured by the host administrator.")
+            uplink_settings = copy.deepcopy(old.get("802-3-ethernet", {}))
+            if old["connection"].get("zone"):
+                cfg["connection"]["zone"] = old["connection"]["zone"]
+            if uplink_settings.get("mtu"):
+                cfg["802-3-ethernet"] = {"mtu": uplink_settings["mtu"]}
+            for key in ("ipv4", "ipv6"):
+                if key in old:
+                    cfg[key] = copy.deepcopy(old[key])
+            mac = Path("/sys/class/net", uplink, "address").read_text().strip()
+            cfg["bridge"]["mac-address"] = dbus.ByteArray(bytes.fromhex(mac.replace(":", "")))
+        bridge_path = add(cfg)
+        nm.ActivateConnection(bridge_path, dbus.ObjectPath("/"), dbus.ObjectPath("/"))
+        if uplink:
+            kind = "vlan" if vlan is not None else "802-3-ethernet"
+            port = (bridge[:9] + "." + str(vlan)) if vlan is not None else uplink
+            port_cfg = {"connection": connection("KVM Orbit port " + bridge, kind, port, bridge)}
+            if vlan is not None:
+                port_cfg["vlan"] = {"id": dbus.UInt32(vlan), "parent": uplink}
+            else:
+                port_cfg["802-3-ethernet"] = uplink_settings or {}
+            port_path = add(port_cfg)
+            nm.ActivateConnection(port_path, dbus.ObjectPath("/"), dbus.ObjectPath("/"))
+        state = {"status": "pending", "checkpoint": checkpoint, "bridge": bridge, "uplink": uplink,
+                 "vlan": vlan, "profiles": profiles, "expires": time.time() + 180}
+        save("checkpoint", state)
+        return state
+    except Exception:
+        nm.CheckpointRollback(dbus.ObjectPath(checkpoint))
+        raise
+
+
+def bridge_finish(action, expected):
+    import dbus
+    state = checkpoint_status()
+    if state["status"] != "pending" or state.get("checkpoint") != expected:
+        raise ValueError("This checkpoint is no longer active. Refresh the host state before continuing.")
+    bus, nm, _ = manager()
+    if action == "bridge-confirm":
+        try:
+            for path in state["profiles"]:
+                conn = dbus.Interface(bus.get_object(NM, path), NM + ".Settings.Connection")
+                cfg = conn.GetSettings()
+                cfg["connection"]["autoconnect"] = True
+                conn.Update(cfg)
+            nm.CheckpointDestroy(dbus.ObjectPath(state["checkpoint"]))
+        except Exception:
+            nm.CheckpointRollback(dbus.ObjectPath(state["checkpoint"]))
+            raise
+        state["status"] = "confirmed"
+    else:
+        nm.CheckpointRollback(dbus.ObjectPath(state["checkpoint"]))
+        state["status"] = "rolled-back"
+    save("checkpoint", state)
+    return state
+
+
+def ensure_chain(table, chain, parent):
+    run(["iptables", "-w", "5", "-t", table, "-N", chain], check=False)
+    exists = run(["iptables", "-w", "5", "-t", table, "-C", parent, "-j", chain], check=False)
+    if exists.returncode:
+        run(["iptables", "-w", "5", "-t", table, "-I", parent, "1", "-j", chain])
+
+
+def sync_forwards(rules):
+    ensure_chain("nat", "KVM_ORBIT_DNAT", "PREROUTING")
+    ensure_chain("filter", "KVM_ORBIT_FORWARD", "FORWARD")
+    run(["iptables", "-w", "5", "-t", "nat", "-F", "KVM_ORBIT_DNAT"])
+    run(["iptables", "-w", "5", "-t", "filter", "-F", "KVM_ORBIT_FORWARD"])
+    for rule in rules:
+        common = ["-i", rule["ingress"], "-p", rule["protocol"]]
+        run(["iptables", "-w", "5", "-t", "nat", "-A", "KVM_ORBIT_DNAT", *common,
+             "-m", "addrtype", "--dst-type", "LOCAL", "--dport", str(rule["host_port"]),
+             "-j", "DNAT", "--to-destination", rule["target_ip"] + ":" + str(rule["guest_port"])])
+        run(["iptables", "-w", "5", "-A", "KVM_ORBIT_FORWARD", *common, "-d", rule["target_ip"],
+             "--dport", str(rule["guest_port"]), "-m", "conntrack", "--ctstate", "DNAT", "-j", "ACCEPT"])
+        run(["iptables", "-w", "5", "-A", "KVM_ORBIT_FORWARD", "-p", rule["protocol"],
+             "-s", rule["target_ip"], "--sport", str(rule["guest_port"]), "-m", "conntrack",
+             "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"])
+
+
+def forward_add(p):
+    import libvirt
+    rule = {key: p[key] for key in ("network", "ingress", "protocol", "host_port", "target_ip", "guest_port")}
+    if not re.fullmatch(IFACE, rule["ingress"]) or not Path("/sys/class/net", rule["ingress"]).exists():
+        raise ValueError("Unknown ingress interface.")
+    if rule["protocol"] not in ("tcp", "udp") or any(not isinstance(rule[x], int) or not 1 <= rule[x] <= 65535 for x in ("host_port", "guest_port")):
+        raise ValueError("Invalid protocol or port.")
+    c = libvirt.openReadOnly("qemu:///system")
+    net = c.networkLookupByName(rule["network"])
+    root = ET.fromstring(net.XMLDesc(0))
+    if not net.isActive() or root.find("forward") is None or root.find("forward").get("mode") != "nat":
+        raise ValueError("Port forwarding requires an active NAT network.")
+    ip = root.find("ip")
+    subnet = ipaddress.ip_network(ip.get("address") + "/" + (ip.get("prefix") or ip.get("netmask", "24")), strict=False)
+    target = ipaddress.ip_address(rule["target_ip"])
+    if target not in subnet or target in (ipaddress.ip_address(ip.get("address")), subnet.network_address, subnet.broadcast_address):
+        raise ValueError("Target must be a guest address in the selected NAT subnet.")
+    rules = load("forwards", [])
+    for existing in rules:
+        if all(existing[k] == rule[k] for k in rule):
+            return existing
+        if (existing["ingress"], existing["protocol"], existing["host_port"]) == (rule["ingress"], rule["protocol"], rule["host_port"]):
+            raise ValueError("That ingress port is already forwarded.")
+    flag = "-ltn" if rule["protocol"] == "tcp" else "-lun"
+    if run(["ss", "-H", flag, "sport = :" + str(rule["host_port"])]).stdout.strip():
+        raise ValueError("A host service already uses this port.")
+    rule["id"] = uuid.uuid4().hex
+    try:
+        sync_forwards(rules + [rule])
+        save("forwards", rules + [rule])
+    except Exception:
+        sync_forwards(rules)
+        raise
+    return rule
+
+
+def dispatch(p):
+    action = p["action"]
+    if action == "inventory":
+        return {"checkpoint": checkpoint_status(), "forwards": load("forwards", [])}
+    if action == "bridge-apply":
+        return bridge_apply(p)
+    if action in ("bridge-confirm", "bridge-rollback"):
+        return bridge_finish(action, p.get("checkpoint"))
+    if action == "forward-add":
+        return forward_add(p)
+    if action == "forward-delete":
+        if not re.fullmatch(r"[a-f0-9]{32}", p["id"]):
+            raise ValueError("Invalid forwarding rule ID.")
+        old = load("forwards", [])
+        rules = [x for x in old if x["id"] != p["id"]]
+        try:
+            sync_forwards(rules)
+            save("forwards", rules)
+        except Exception:
+            sync_forwards(old)
+            raise
+        return {"deleted": p["id"]}
+    if action == "restore":
+        rules = load("forwards", [])
+        if rules:
+            sync_forwards(rules)
+        return {"restored": len(rules)}
+    raise ValueError("Unsupported host operation.")
+
+
+if __name__ == "__main__":
+    try:
+        if os.geteuid() != 0:
+            raise ValueError("Administrator execution is required.")
+        STATE.mkdir(mode=0o700, exist_ok=True)
+        with open(STATE / "lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if len(sys.argv) == 2 and sys.argv[1] == "--restore":
+                value = {"action": "restore"}
+            elif len(sys.argv) == 1:
+                value = json.loads(sys.stdin.read(65536))
+            else:
+                raise ValueError("Unsupported arguments.")
+            print(json.dumps(dispatch(value)))
+    except Exception as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,33 @@
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+!.env.deploy.example
+*.pem
+*.key
+# Données et journaux
+*.db
+*.db-*
+*.sqlite*
+*.log
+logs/
+backups/
+releases/
+.staging/
+.deploy.lock
+# Images de virtualisation
+*.qcow2
+*.raw
+*.img
+*.iso
+# Dépendances et fichiers générés
+.venv/
+venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vite/
+coverage/
+*.tsbuildinfo

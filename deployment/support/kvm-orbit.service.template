@@ -1,0 +1,16 @@
+[Unit]
+Description=KVM Orbit Platform (Backend + Infrastructure + Vice City Frontend)
+After=network.target libvirtd.service
+
+[Service]
+Type=simple
+User=__USER__
+Group=libvirt
+WorkingDirectory=__REMOTE_DIR__/current/backend
+Environment=PATH=__REMOTE_DIR__/current/backend/.venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=__REMOTE_DIR__/current/backend/.venv/bin/uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

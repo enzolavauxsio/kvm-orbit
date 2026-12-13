@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore KVM Orbit port forwarding
+After=network-online.target libvirtd.service
+Wants=network-online.target
+Before=kvm-orbit.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/kvm-orbit-network --restore
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

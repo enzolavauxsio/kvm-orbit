@@ -1,0 +1,5 @@
+[Service]
+WorkingDirectory=__REMOTE_DIR__/current/backend
+Environment=PATH=__REMOTE_DIR__/current/backend/.venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=
+ExecStart=__REMOTE_DIR__/current/backend/.venv/bin/uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
