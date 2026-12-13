@@ -1,6 +1,6 @@
 # Rapport du TP final — KVM Orbit
 
-Version initiale du 13 décembre 2026. Destinataires du document, équipe projet et formateur. Les attributions individuelles restent à compléter par l’équipe.
+Révision documentaire du 13 décembre 2026. Ce rapport s’adresse à l’équipe et au formateur. Il reprend les rubriques du sujet et s’appuie sur les sources publiées, les déclarations de l’équipe et les résultats historiques disponibles.
 
 ## 1. Objectif
 
@@ -18,7 +18,7 @@ La [matrice des exigences](exigences-validation.md) relie chaque attente du suje
 
 Le déploiement comprend une VM hôte Ubuntu, Nginx, FastAPI, SQLite, libvirt et QEMU. Le frontend principal utilise React/TypeScript. L’extension Infrastructure est chargée par le point d’entrée applicatif dédié.
 
-Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). La contribution de chaque membre sera renseignée dans [le tableau dédié](contributions.md).
+Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les rôles des trois membres et les contributions documentées d’Ahmed, d’Enzo et de Suzy sont renseignés dans [le tableau dédié](contributions.md). Chaque membre doit les confirmer.
 
 ## 4. Fonctionnalité avancée
 
@@ -36,11 +36,11 @@ Durée maximale de 15 minutes. Chaque membre doit prendre la parole. La vidéo p
 
 Le dépôt doit être accessible au formateur et contenir le code source complet, les instructions d’installation et de lancement, les configurations nécessaires, un schéma d’architecture, les tests, un exemple de journal anonymisé, les limites, les contributions et le bilan IA.
 
-Les sources frontend signalées sur Windows doivent être réunies avec celles d’Ubuntu. Les configurations hôte doivent être préparées sous forme de modèles adaptés à la publication. Le [plan du dépôt](organisation-depot.md) suit ces exigences.
+Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo et l’extrait réel de journal anonymisé restent à finaliser. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
 
 ## 6. Bilan des IA utilisées
 
-ENZO a utilisé Antigravity et Ahmed a utilisé Codex, selon les déclarations de l’équipe. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
+Chaque membre a travaillé avec son outil IA. Enzo a utilisé Antigravity, Ahmed Codex et Suzy Claude pour les idées, prompts et premiers éléments documentaires, selon les déclarations de l’équipe. La rédaction, la structuration et la revue de la documentation assemblée utilisent Project Documentation OS dans Codex. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
 
 ## 7. Évaluation
 
@@ -63,10 +63,9 @@ Ces points reprennent le barème du sujet. Ils ne constituent pas une auto-éval
 - Historique de cette collaboration pour les opérations et tests antérieurs.
 - Déclarations de l’équipe pour les outils IA, les abonnements et l’emplacement Windows des sources.
 
-## Mise à jour après assemblage des sources
 
-Les sources frontend signalées sur Windows ont été reçues puis réunies dans le projet Ubuntu avec les configurations de construction et les tests. Les corrections de topologie ont été reportées dans les sources React. Les mentions antérieures de transfert attendu décrivent l’état précédant cet assemblage.
+## État de la remise
 
-La version corrigée du script de déploiement est retenue par décision de l’équipe pour la préparation du dépôt. Les livrables se trouvent dans `deployment/`. Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. La revue statique Codex a relevé deux limites résiduelles, la reprise automatique d’un verrou expiré et la transition initiale des dossiers actifs vers les releases. Ces limites sont acceptées pour poursuivre la préparation et restent à traiter dans les validations opérationnelles.
+La structure documentaire couvre les rubriques du sujet. Le dépôt privé et les sources sont présents sur GitHub. La couverture des fonctionnalités dans le code est distincte de leur validation finale sur le commit remis. Les résultats historiques, les validations attendues et les limites sont centralisés dans [la matrice de validation](exigences-validation.md) et [l’audit](audit-documentation.md).
 
-Aucun déploiement réel n’a été exécuté pendant l’assemblage. La copie réunie n’a pas été reconstruite. Node.js/npm sont absents de l’environnement de contrôle et la racine dispose d’environ 134 Mo libres au contrôle du 13 décembre 2026.
+Le bilan d’Enzo détaille son attribution au backend initial et les métriques Antigravity. La répartition doit être confirmée collectivement et les coûts doivent être consolidés. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.

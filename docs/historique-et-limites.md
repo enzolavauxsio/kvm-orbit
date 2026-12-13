@@ -21,21 +21,35 @@ L’extension d’un disque virtuel peut nécessiter l’agrandissement de la pa
 
 ## Limites et validations restantes
 
-- Sources principales du frontend localisées sur Windows selon l’équipe, transfert encore à réaliser.
+- Sources principales du frontend transférées et réunies dans le dépôt GitHub. Antigravity rapporte désormais une reconstruction et cinq tests frontend réussis sur Windows pour `81383b4` ; les sorties brutes et la suite backend assemblée restent à archiver.
 - Corrections de topologie présentes dans le code ; redémarrage du service et résultat final en fonctionnement non confirmés dans la conversation.
 - Application des IP statiques via Guest Agent implémentée, validation de bout en bout sur un invité de production non réalisée dans les contrôles rapportés.
 - Connectivité externe des bridges/VLAN dépendante de l’hyperviseur externe et non validée de bout en bout.
 - Validation Ubuntu du provisioning incomplète dans l’historique, avec délai de connexion SSH dépassé.
 - Retour arrière manuel du bridge testé historiquement ; expiration automatique du délai de 180 secondes non chronométrée dans le test rapporté.
 - Dernières protections du clonage revues syntaxiquement ; nouvel essai de clonage réel non effectué après ces ajouts.
-- Exemple de journal anonymisé, vidéo, coûts IA et répartition individuelle à compléter.
+- Exemple de journal anonymisé, vidéo et coûts IA à compléter. Les rôles individuels sont renseignés dans les contributions et attendent une confirmation par les membres.
 
 Les corrections de topologie traitent certaines erreurs par une réponse HTTP 503. Le frontend affiche alors une erreur de chargement. Les débits inconnus des liens sont représentés par une absence de valeur. Les réseaux synthétiques sont représentés de manière conservatrice avec un état inactif ; leur état physique réel demande une détection complémentaire.
 
-## Mise à jour après assemblage des sources
 
-Les sources frontend signalées sur Windows ont été reçues puis réunies dans le projet Ubuntu avec les configurations de construction et les tests. Les corrections de topologie ont été reportées dans les sources React. Les mentions antérieures de transfert attendu décrivent l’état précédant cet assemblage.
+## Script de déploiement retenu
 
-La version corrigée du script de déploiement est retenue par décision de l’équipe pour la préparation du dépôt. Les livrables se trouvent dans `deployment/`. Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. La revue statique Codex a relevé deux limites résiduelles, la reprise automatique d’un verrou expiré et la transition initiale des dossiers actifs vers les releases. Ces limites sont acceptées pour poursuivre la préparation et restent à traiter dans les validations opérationnelles.
+Le script prévoit une release préparée avec environnement Python, une bascule atomique du lien `current`, des sauvegardes système et SQLite, puis un redémarrage avec contrôle de santé. Antigravity rapporte 14 tests simulés réussis. L’équipe a retenu cette version pour poursuivre la préparation du dépôt.
 
-Aucun déploiement réel n’a été exécuté pendant l’assemblage. La copie réunie n’a pas été reconstruite. Node.js/npm sont absents de l’environnement de contrôle et la racine dispose d’environ 134 Mo libres au contrôle du 13 décembre 2026.
+La revue statique conserve les réserves suivantes.
+
+| Point | Conséquence | Validation attendue |
+| --- | --- | --- |
+| Verrou avec délai d’expiration | Un autre processus peut reprendre le verrou alors que le premier est encore actif | Validation de la concurrence au-delà du délai et mécanisme de durée de vie approprié |
+| Première migration de dossiers historiques | Des chemins actifs sont déplacés avant la bascule finale | Migration avec interruption maîtrisée et restauration vérifiée |
+| Chargement du `.env` | Le bootstrap distant crée un fichier à la racine, le backend calcule un emplacement dans `backend/` | Vérification de la configuration effectivement lue par systemd |
+| Environnement `--system-site-packages` | Les dépendances système restent visibles dans chaque venv | Vérification de compatibilité et de la disponibilité de libvirt |
+| Politique SSH `AutoAddPolicy` | Le script accepte une clé d’hôte inconnue | Vérification de l’identité de l’hôte et politique adaptée avant usage sensible |
+| Rollback avec schéma SQLite conservé | Un ancien code peut être incompatible avec la base modifiée | Étude de compatibilité et restauration manuelle si nécessaire |
+
+Les erreurs de copie ou d’activation gérées par Python peuvent déclencher une restauration. Une coupure brutale, une perte de connexion à un moment ambigu ou une panne système ne sont pas couvertes par une garantie générale de retour arrière.
+
+## Contexte historique de stockage
+
+Les derniers contrôles de l’assemblage indiquaient environ 134 à 143 Mo libres sur la racine le 13 décembre 2026. Cette valeur est une observation datée. L’espace actuel doit être contrôlé avant une installation des dépendances ou un déploiement.

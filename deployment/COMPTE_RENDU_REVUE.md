@@ -1,3 +1,22 @@
+# Compte rendu Antigravity et complément de revue documentaire
+
+Le compte rendu Antigravity ci-dessous est conservé comme trace de livraison. Ses résultats sont déclarés par Antigravity. Les rectifications suivantes décrivent l’état connu après intégration et revue du 13 décembre 2026.
+
+- Le dépôt privé est publié, et les sources frontend, Infrastructure et scripts sont réunis.
+- Les corrections de topologie sont reportées dans les sources React. Les résultats du commit assemblé restent à archiver.
+- La revue Codex du script est effectuée. La version a été retenue par l’équipe avec ses réserves.
+- La bascule `current` est atomique après préparation. La première migration déplace plusieurs chemins actifs successivement.
+- La protection de concurrence est limitée par la reprise automatique d’un verrou expiré.
+- Les remplacements de configurations système se font fichier par fichier avec un mécanisme de restauration.
+- La sonde vérifie la résolution du module applicatif et les dépendances. Elle ne constitue pas un démarrage complet de l’application.
+- Le chargement du `.env` et la confiance SSH nécessitent les contrôles décrits dans le guide courant.
+- Les résultats « 14 passed » concernent des scénarios simulés. Le cycle réel de déploiement reste à valider.
+- L’espace disque mentionné dans la livraison est une mesure historique et doit être contrôlé à nouveau avant une opération.
+
+Les détails actuels sont centralisés dans [le guide du script](GUIDE_DEPLOIEMENT_COMPLET.md) et [l’audit documentaire](../docs/audit-documentation.md). Les formulations générales du compte rendu historique doivent être lues avec ces réserves.
+
+---
+
 # Compte rendu — Révision v2 du déploiement KVM Orbit (pour revue Codex)
 
 Ce compte rendu présente les corrections apportées dans `/home/tp/kvm-manager-import/deployment-review/` suite aux retours de revue, les résultats des tests simulés réellement exécutés sur dossiers temporaires et mocks, ainsi que les validations réelles qui restent à effectuer sur Ubuntu après la revue de Codex.

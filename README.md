@@ -1,39 +1,58 @@
 # KVM Orbit
 
-Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM. Projet du parcours A du TP final « Développement d’une solution basée sur KVM ».
+Version candidate **1.0.0-rc.1**. La vidéo de présentation reste à fournir. [Historique des versions](CHANGELOG.md)
 
-Équipe composée de ENZO LAVAUX, Suzy LANDOU DUSSAINT et Ahmed Ben othmene.
+Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM, réalisée pour le parcours A du TP final « Développement d’une solution basée sur KVM ».
 
-Documentation initiale du 13 décembre 2026, à compléter avec la répartition des tâches, les données financières et les preuves finales de démonstration.
+Équipe composée d’Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT. Chaque membre a travaillé avec son outil IA et partagé ses livrables pour l’intégration.
 
-## Lire le projet
+Le dépôt est publié sur GitHub en visibilité publique, confirmée le 13 décembre 2026. Les sources backend, frontend et Infrastructure, les tests, les modèles de configuration et les scripts de déploiement y sont réunis. Le formateur dispose d’un accès public en lecture. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
 
-- [Rapport suivant le sujet du TP](docs/rapport-tp.md)
-- [Architecture et composants](docs/architecture.md)
+## Documentation
+
+- [Rapport suivant la structure du TP](docs/rapport-tp.md)
+- [Architecture et composants réutilisés](docs/architecture.md)
 - [Installation, configuration et exploitation](docs/installation-exploitation.md)
-- [Exigences et validation](docs/exigences-validation.md)
+- [Exigences et preuves de validation](docs/exigences-validation.md)
 - [Travaux réalisés et limites](docs/historique-et-limites.md)
-- [Contributions](docs/contributions.md)
-- [Bilan IA](docs/bilan-ia.md)
-- [Préparation du dépôt GitHub](docs/organisation-depot.md)
+- [Contributions individuelles](docs/contributions.md)
+- [Bilan IA et outil documentaire](docs/bilan-ia.md)
+- [Organisation du dépôt](docs/organisation-depot.md)
 - [Préparation de la vidéo](docs/video.md)
+- [Audit documentaire et validations attendues](docs/audit-documentation.md)
 
-## Dépendances et lancement
+## Dépendances et installation
 
-Le backend utilise Python, FastAPI, SQLAlchemy et les dépendances décrites dans `backend/requirements.txt`. Le mode réel nécessite libvirt et ses bindings Python, QEMU, les droits sur `qemu:///system` et un environnement de virtualisation fonctionnel. Les opérations du module Infrastructure utilisent également les outils décrits dans le guide d’exploitation.
+L’hôte cible utilise Linux, Python, libvirt/QEMU et, si disponible, l’accélération KVM. NetworkManager, les outils de stockage et le helper privilégié sont requis pour les fonctions Infrastructure concernées. Nginx et systemd correspondent au déploiement Ubuntu décrit.
 
-Sur l’installation Ubuntu existante, le service démarre depuis `backend/` avec cette commande.
+Le frontend utilise React/TypeScript et Vite. Les versions déclarées sur le poste de construction sont Node.js 22.23.2 et npm 10.9.8. Depuis `frontend/`, préparer le build avec les commandes suivantes.
 
 ```bash
-.venv/bin/uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
+npm ci
+npm test
+npm run build
 ```
 
-Cette commande sert à expliquer le point d’entrée. Le service systemd gère déjà le processus déployé. Les prérequis, variables et commandes de contrôle figurent dans le [guide](docs/installation-exploitation.md).
+Sur Ubuntu, depuis `backend/`, un environnement utilisant les bindings libvirt installés par le système peut être préparé ainsi.
 
-## État des sources
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c "import libvirt"
+```
 
-Les sources React/TypeScript transférées depuis Windows sont réunies avec le backend et l’extension Infrastructure. Les corrections de topologie ont été reprises dans les composants React et leurs types. Sur la copie locale assemblée (commit `81383b4`, Windows, Node `v22.23.2`, npm `10.9.8`), les commandes exécutées dans `frontend/` ont réussi : `npm ci` (`138` paquets), `npm test` (`3` fichiers de test Vitest, `5/5` tests passés) et `npm run build` (`vite v6.4.6`, build terminé en `5,79 s`). Le dossier compilé `frontend/dist/` reste exclu de Git par `.gitignore`.
+Configurer les variables locales selon le [guide d’installation](docs/installation-exploitation.md), puis lancer l’application complète depuis `backend/`.
 
-Le script retenu et son guide sont dans [deployment/](deployment/GUIDE_DEPLOIEMENT_COMPLET.md). La version a été acceptée par l’équipe pour préparer le dépôt. Le compte rendu rapporte `14` tests simulés réussis sur Windows et Ubuntu. La suite complète `backend/tests/` sur la copie assemblée, le cycle réel de déploiement sur Ubuntu, l'extrait réel de journal anonymisé et la vidéo finale restent à exécuter ou produire.
+```bash
+.venv/bin/python -m uvicorn app.infrastructure.application:app --host 0.0.0.0 --port 8000
+```
 
-Le dépôt est publié en **visibilité publique** sur GitHub (`https://github.com/enzolavauxsio/kvm-orbit`, branche `main`), permettant un accès direct en lecture au formateur. Les données applicatives et les secrets locaux sont exclus par `.gitignore`.
+Le frontend compilé doit exister sous `frontend/dist/`. Le chargement de la page par FastAPI ajoute les ressources de `frontend/src/infrastructure/`. Les configurations d’environnement doivent être préparées avant ce lancement. Le chemin de la base doit être explicite.
+
+## Déploiement et état des validations
+
+Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) décrit les commandes `install`, `update`, `status`, `rollback` et la simulation. La version a été retenue par l’équipe. Le compte rendu d’Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. Le cycle réel d’installation, mise à jour et retour arrière reste à valider.
+
+La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion. [État des preuves](docs/exigences-validation.md)
+
+Les contributions déclarées sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement déclaré à 23 €/mois. La consolidation des dépenses, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
