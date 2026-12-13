@@ -21,7 +21,7 @@ L’extension d’un disque virtuel peut nécessiter l’agrandissement de la pa
 
 ## Limites et validations restantes
 
-- Sources principales du frontend transférées et réunies dans le dépôt GitHub. La reconstruction et les résultats de la version assemblée restent à confirmer.
+- Sources principales du frontend transférées et réunies dans le dépôt GitHub. Antigravity rapporte désormais une reconstruction et cinq tests frontend réussis sur Windows pour `81383b4` ; les sorties brutes et la suite backend assemblée restent à archiver.
 - Corrections de topologie présentes dans le code ; redémarrage du service et résultat final en fonctionnement non confirmés dans la conversation.
 - Application des IP statiques via Guest Agent implémentée, validation de bout en bout sur un invité de production non réalisée dans les contrôles rapportés.
 - Connectivité externe des bridges/VLAN dépendante de l’hyperviseur externe et non validée de bout en bout.

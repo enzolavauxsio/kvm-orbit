@@ -6,7 +6,7 @@ Plateforme web d’administration de machines virtuelles utilisant l’écosyst�
 
 Équipe composée d’Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT. Chaque membre a travaillé avec son outil IA et partagé ses livrables pour l’intégration.
 
-Le dépôt privé est publié sur GitHub. Les sources backend, frontend et Infrastructure, les tests, les modèles de configuration et les scripts de déploiement y sont réunis. L’accès du formateur reste à organiser. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
+Le dépôt est publié sur GitHub en visibilité publique, confirmée le 13 décembre 2026. Les sources backend, frontend et Infrastructure, les tests, les modèles de configuration et les scripts de déploiement y sont réunis. Le formateur dispose d’un accès public en lecture. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
 
 ## Documentation
 
@@ -53,6 +53,6 @@ Le frontend compilé doit exister sous `frontend/dist/`. Le chargement de la pag
 
 Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) décrit les commandes `install`, `update`, `status`, `rollback` et la simulation. La version a été retenue par l’équipe. Le compte rendu d’Antigravity rapporte 14 tests simulés réussis sur Windows et Ubuntu. Le cycle réel d’installation, mise à jour et retour arrière reste à valider.
 
-La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. La validation de la version assemblée doit être rattachée à un commit et à des sorties de tests archivées. [État des preuves](docs/exigences-validation.md)
+La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion. [État des preuves](docs/exigences-validation.md)
 
-Les contributions déclarées sont renseignées. Les dépenses IA, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
+Les contributions déclarées sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement déclaré à 23 €/mois. La consolidation des dépenses, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.

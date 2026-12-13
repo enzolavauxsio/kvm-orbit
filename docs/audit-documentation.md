@@ -32,7 +32,7 @@ Le dépôt du plugin fourni par l’équipe est cité dans le bilan IA. Sa visib
 
 ## Éléments établis
 
-La lecture GitHub confirme la publication privée, les sources frontend et backend, Infrastructure, les modèles et les tests référencés. Les scripts npm sont définis dans `frontend/package.json`. Le point d’entrée complet est `app.infrastructure.application:app`. Les schémas décrivent les composants présents dans les sources. Leur rendu graphique doit être contrôlé dans GitHub avant remise.
+La lecture GitHub confirme la publication initiale privée, devenue publique au contrôle précédant la fusion, les sources frontend et backend, Infrastructure, les modèles et les tests référencés. Les scripts npm sont définis dans `frontend/package.json`. Le point d’entrée complet est `app.infrastructure.application:app`. Les schémas décrivent les composants présents dans les sources. Leur rendu graphique doit être contrôlé dans GitHub avant remise.
 
 La structure du rapport couvre objectif, exigences, livrables, bilan IA et barème. Le barème totalise 20 points et l’équipe de trois personnes respecte la limite de quatre. La vidéo proposée dure 14 minutes 30 secondes, sous le maximum de 15 minutes.
 
@@ -57,7 +57,7 @@ Ces constats documentaires ne constituent pas une correction du code. Les réser
 | Résultats finaux | Fournir commit, commande, date, environnement et sortie des tests et du build de la version remise |
 | Démonstration | Choisir la fonction avancée, enregistrer l’erreur volontaire et l’extrait réel de journal anonymisé |
 | Vidéo | Répartir les interventions et fournir le lien final |
-| Accès | Confirmer l’accès de Suzy et du formateur au dépôt privé |
+| Accès | Confirmer les droits d’écriture de Suzy et transmettre le lien public au formateur |
 | Documentation | Relire les modifications de cette branche et vérifier le rendu des deux schémas |
 
 ## Contrôles documentaires
@@ -65,3 +65,9 @@ Ces constats documentaires ne constituent pas une correction du code. Les réser
 Les quinze fichiers Markdown de cette révision ont passé le contrôle des liens relatifs par rapport aux fichiers du dépôt et aux nouveaux documents. Les blocs de code ont des délimiteurs équilibrés. Les liens externes au dépôt privé dépendent des droits des lecteurs. Les noms de fichiers, les commandes npm et les états historiques sont rapprochés des sources consultées. Les résultats numériques historiques ne sont pas cumulés.
 
 La revue actuelle porte sur la documentation et les sources nécessaires à son contrôle. L’exhaustivité fonctionnelle et la sécurité de tout l’historique Git demandent des vérifications distinctes.
+
+## Complément lors de la fusion de la version candidate
+
+Antigravity a ajouté directement sur `main` le commit `5012c4c2c3ded27778e2b3bce8208381287ff9b6`. Les quatre documents concernés apportent les tâches d’Enzo, deux identifiants de modèles, les appels et tokens rapportés, l’abonnement déclaré et les résultats du frontend assemblé. Ces données ont été intégrées aux contributions d’Ahmed et de Suzy et aux corrections de l’audit. Les métadonnées GitHub confirment désormais une visibilité publique.
+
+La version `1.0.0-rc.1` marque la réunion documentaire. La vidéo reste à fournir. Les résultats rapportés ne sont pas réexécutés pendant la fusion.

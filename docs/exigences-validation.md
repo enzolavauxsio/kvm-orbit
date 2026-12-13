@@ -19,7 +19,7 @@ Revue documentaire du 13 décembre 2026 à partir du sujet fourni, de la version
 | Code source et configurations | Backend, frontend réuni, scripts et modèles | Présence contrôlée sur GitHub ; installation vierge à valider |
 | Bilan IA | Outils, agents, méthode documentaire, source du plugin | Montants, modèles complets et consommations non disponibles |
 | Vidéo de 15 minutes maximum | Déroulé dans `video.md` | Vidéo à fournir, chaque membre doit intervenir |
-| Dépôt accessible au formateur | Dépôt privé publié | Invitation et accès du formateur à confirmer |
+| Dépôt accessible au formateur | Dépôt public publié | Accès public en lecture confirmé par les métadonnées GitHub |
 
 ## Résultats disponibles
 
@@ -32,9 +32,10 @@ Revue documentaire du 13 décembre 2026 à partir du sujet fourni, de la version
 | V-05 | Contrôle navigateur Infrastructure | Écrans, formulaires et navigation rapportés vérifiés | Version déployée à cette étape |
 | V-06 | Tests de déploiement révisé | 14 tests simulés réussis sur Windows et Ubuntu selon `COMPTE_RENDU_REVUE.md` | Mocks, dossiers temporaires, liens POSIX sur Ubuntu |
 | V-07 | Corrections de topologie | Syntaxe Python et représentation des débits inconnus contrôlées dans l’historique | Tests ciblés antérieurs interrompus sans résultat, validation réelle restante |
+| V-09 | Frontend assemblé sur Windows, commit `81383b4` | `npm ci`, 5 tests dans 3 fichiers et build Vite `6.4.6` réussis selon le dernier bilan Antigravity | Résultat rapporté au moment de la fusion, sorties brutes à archiver |
 | V-08 | Audit documentaire courant | Sources référencées et documents relus, liens locaux contrôlés | Revue statique documentaire, sans déploiement |
 
-Ces nombres décrivent des suites et des versions différentes. Ils ne doivent pas être additionnés comme un total de tests de la version finale. Un résultat récent de reconstruction de la copie assemblée doit mentionner commit, environnement, commande, date et sortie.
+Ces nombres décrivent des suites et des versions différentes. Ils ne doivent pas être additionnés comme un total de tests de la version finale. Le bilan V-09 précise le commit, les commandes, l’environnement et les résultats. Les sorties brutes correspondantes restent à archiver.
 
 ## Scénario d’erreur volontaire proposé
 
@@ -42,10 +43,10 @@ Utiliser un réseau de démonstration dédié. Saisir une plage DHCP extérieure
 
 ## Validations restantes
 
-- Résultats de construction et de tests du commit remis, à recueillir auprès d’Antigravity ou à produire dans l’environnement approprié.
+- Archiver les résultats frontend reçus pour `81383b4` et compléter la suite backend de la version remise.
 - Fonctionnement réel de la topologie corrigée, du Guest Agent réseau et de la connectivité bridge/VLAN externe.
 - Cycle réel d’installation, mise à jour et retour arrière du script, notamment lecture du `.env` et première migration.
 - Extrait réel de journal anonymisé et vidéo.
-- Accès du formateur et confirmation des contributions et coûts.
+- Transmission du lien public au formateur et confirmation des contributions et coûts.
 
 La revue actuelle ne modifie pas l’environnement actif. Les validations opérationnelles sont décrites pour une exécution ultérieure autorisée. [Détail des limites](historique-et-limites.md)

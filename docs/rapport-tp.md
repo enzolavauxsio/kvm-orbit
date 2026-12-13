@@ -36,7 +36,7 @@ Durée maximale de 15 minutes. Chaque membre doit prendre la parole. La vidéo p
 
 Le dépôt doit être accessible au formateur et contenir le code source complet, les instructions d’installation et de lancement, les configurations nécessaires, un schéma d’architecture, les tests, un exemple de journal anonymisé, les limites, les contributions et le bilan IA.
 
-Le dépôt privé est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. L’accès du formateur, la vidéo et l’extrait réel de journal anonymisé restent à finaliser. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
+Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo et l’extrait réel de journal anonymisé restent à finaliser. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
 
 ## 6. Bilan des IA utilisées
 
@@ -68,4 +68,4 @@ Ces points reprennent le barème du sujet. Ils ne constituent pas une auto-éval
 
 La structure documentaire couvre les rubriques du sujet. Le dépôt privé et les sources sont présents sur GitHub. La couverture des fonctionnalités dans le code est distincte de leur validation finale sur le commit remis. Les résultats historiques, les validations attendues et les limites sont centralisés dans [la matrice de validation](exigences-validation.md) et [l’audit](audit-documentation.md).
 
-La contribution exacte d’Enzo au backend initial et les coûts IA doivent être confirmés. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.
+Le bilan d’Enzo détaille son attribution au backend initial et les métriques Antigravity. La répartition doit être confirmée collectivement et les coûts doivent être consolidés. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.

@@ -1,6 +1,6 @@
 # Compléter les contributions et le bilan IA
 
-Les rôles déjà déclarés figurent dans [les contributions](contributions.md). Les renseignements complémentaires doivent provenir des membres et de leurs historiques.
+Les rôles déjà déclarés figurent dans [les contributions](contributions.md). Le bilan Antigravity reçu a déjà fourni les tâches d’Enzo, ses modèles et métriques, son abonnement déclaré et les résultats frontend. Les demandes ci-dessous servent à confirmer et compléter les preuves, la période de facturation et les attributions. Les renseignements complémentaires doivent provenir des membres et de leurs historiques.
 
 ## Message à transmettre à Antigravity avec Enzo
 

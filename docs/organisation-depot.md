@@ -1,6 +1,6 @@
 # Organisation du dépôt GitHub
 
-Le dépôt privé `enzolavauxsio/kvm-orbit` est publié sur la branche principale `main`. Le compte propriétaire est celui d’Enzo. Ahmed possède un accès collaborateur via `buzz-ctrl`, confirmé par la capture et la lecture via le connecteur. La confirmation actuelle de l’accès de Suzy et l’invitation du formateur restent à recueillir. [Dépôt](https://github.com/enzolavauxsio/kvm-orbit)
+Le dépôt public `enzolavauxsio/kvm-orbit` est publié sur la branche principale `main`. Le compte propriétaire est celui d’Enzo. Ahmed possède un accès collaborateur via `buzz-ctrl`, confirmé par la capture et la lecture via le connecteur. La visibilité publique permet au formateur de lire le dépôt directement. Le statut de collaboratrice de Suzy pour les écritures reste à confirmer. [Dépôt](https://github.com/enzolavauxsio/kvm-orbit)
 
 ## Arborescence publiée
 
@@ -57,8 +57,12 @@ Le build `frontend/dist/` est généré par `npm run build` et exclu de Git. Le 
 
 Les fichiers `.env` réels, bases actives, logs bruts, environnements virtuels, clés privées, caches, images VM, ISO et sauvegardes sont exclus par les règles Git. Le contrôle initial de certains secrets connus ne constitue pas un audit complet de l’historique.
 
-Pour le formateur, transmettre l’URL et une invitation GitHub acceptée avant remise. Le lien du dépôt privé nécessite un compte autorisé. Le niveau d’accès souhaité est à confirmer selon les possibilités du dépôt personnel. Cette documentation ne certifie pas un accès exclusivement en lecture.
+Transmettre au formateur l’URL du dépôt public pour l’accès en lecture. Les droits de modification des membres restent gérés par les collaborateurs GitHub.
 
 ## État de cette révision documentaire
 
 La révision documentaire est réunie avec les sources publiées dans `main`. Le fichier `VERSION` identifie l’état candidat `1.0.0-rc.1` et `CHANGELOG.md` décrit son périmètre. La vidéo reste à fournir. Le [rapport d’audit](audit-documentation.md) recense les modifications et les validations restantes.
+
+## Vérification de la copie assemblée
+
+Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion.

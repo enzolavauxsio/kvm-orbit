@@ -5,7 +5,7 @@ Déclarations de l’équipe et historique de collaboration examinés le 13 déc
 | Membre | Compte GitHub connu | Outil IA | Contribution documentée |
 | --- | --- | --- | --- |
 | Ahmed Ben othmene | `buzz-ctrl` | Codex | Diagnostic et évolution de l’installation Ubuntu, stockage, provisioning, réseau Infrastructure, intégration et revue technique, préparation et audit documentaire |
-| ENZO LAVAUX | `enzolavauxsio` | Antigravity | Travail sur le projet Windows, fourniture des sources React/TypeScript, préparation et corrections du script de déploiement, tests rapportés et publication du dépôt |
+| ENZO LAVAUX | `enzolavauxsio` | Antigravity | Socle backend/frontend Parcours A, consoles, Cloud-Init, topologie, QGA, déploiement, tests de la copie assemblée et publication, selon son bilan |
 | Suzy LANDOU DUSSAINT | `HolyDove` indiqué dans la capture d’invitation | Claude | Idées, préparation des prompts, orientation et préparation de la documentation, premiers contenus assistés par Claude |
 
 Le statut actuel d’accès de Suzy et l’attribution des tâches fines sont à confirmer par l’équipe. L’orthographe retenue est celle fournie initialement et visible dans la capture de réunion.
@@ -31,7 +31,17 @@ Les fichiers principaux concernés sont `backend/app/infrastructure/`, `frontend
 
 Les éléments reçus comprennent les sources du frontend principal, le guide de transfert, le script de déploiement révisé, son moteur serveur, ses modèles et les comptes rendus de tests. Enzo a également créé le dépôt privé et effectué le premier push, selon le retour transmis.
 
-La contribution exacte au backend principal et les modèles utilisés par Antigravity restent à préciser à partir de son historique. Un [message de collecte](collecte-contributions.md) est prévu pour obtenir ces informations.
+Le bilan transmis par Antigravity complète son attribution au socle backend et frontend, aux pilotes KVM, à JWT/RBAC, à l’audit, aux réseaux, au stockage, aux snapshots, à la télémétrie, aux alertes, aux consoles et à QGA. Cette attribution est déclarée côté Enzo et doit être confirmée collectivement. Les interventions et corrections d’Ahmed décrites ci-dessus sont conservées.
+
+### Bilan détaillé transmis par Enzo
+
+| Membre | Outil IA déclaré | Tâches et livrables | Preuves associées |
+| --- | --- | --- | --- |
+| ENZO LAVAUX | Antigravity | Pilotage technique et développement du socle Parcours A (backend FastAPI/SQLAlchemy, pilotes KVM, authentification JWT/RBAC, audit, stockage, réseaux, snapshots, télémétrie, alertes), consoles noVNC AZERTY et SPICE, interface React/TypeScript (direction artistique Vice City), provisioning Cloud-Init/templates, clonage/édition matérielle, planification des snapshots, topologie réseau SVG et intégration QEMU Guest Agent ; mise à disposition et administration de la VM KVM de test ; refonte du déploiement sécurisé (`deployment/`) ; transfert des sources Windows, vérification locale de la copie assemblée (`npm ci`, `npm test`, `npm run build`) et publication du dépôt GitHub `kvm-orbit` | Commit `81383b4` sur `https://github.com/enzolavauxsio/kvm-orbit` (`backend/app/`, `frontend/src/`, `deployment/`), tests frontend `5/5` (`3` fichiers Vitest) et build Vite sur Windows (`13/12/2026`), `14/14` tests simulés de `deployment/test_deploy_to_vm.py` (Windows & Ubuntu) ; répartition fine avec Suzy et Ahmed validée côté Enzo et à finaliser avec l'équipe |
+
+Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion.
+
+Le [message de collecte](collecte-contributions.md) sert désormais à confirmer les attributions et les informations encore manquantes.
 
 ## Suzy et Claude
 
