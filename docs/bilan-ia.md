@@ -6,7 +6,6 @@
 
 | Membre | Outil | Modèles et nombre | Rôle |
 | --- | --- | --- | --- |
-| Rèmi IROKO | Non disponible | Non disponible | Non détaillé |
 | Ahmed Ben othmene | Codex avec Project Documentation OS | Une délégation GPT-6.2 Astra explicitement identifiée ; inventaire complet des modèles non disponible | Diagnostic, développement Infrastructure, intégration, revue et rédaction documentaire |
 | ENZO LAVAUX | Antigravity | 2 modèles distincts journalisés dans la conversation unique (`gemini-4-hydrogen-high`, `gemini-4-neon-high`) | Conception et développement du socle backend/frontend (Parcours A), consoles noVNC/SPICE, Cloud-Init, topologie SVG, QGA, scripts de déploiement sécurisé (`deployment/`), transfert des sources et publication GitHub |
 | Suzy LANDOU DUSSAINT | Claude | Modèle et nombre non disponibles | Préparation documentaire, idées, prompts et génération de premiers éléments |
@@ -25,7 +24,6 @@ Project Documentation OS a été créé par Ahmed Ben othmene. Son dépôt sourc
 
 | Membre | Agent ou sous-agent identifié | Mission | Exécutions |
 | --- | --- | --- | --- |
-| Rèmi IROKO | Non disponible | Non détaillée | Non disponible |
 | Ahmed | Agent principal Codex | Travaux techniques de la conversation et documentation | Nombre exact non disponible |
 | Ahmed | Sous-agent `astra_finish`, GPT-6.2 Astra | Relecture finale ciblée et contrôles simples de santé et d’inventaire | Une délégation identifiée ; nombre exact d’exécutions non disponible |
 | ENZO LAVAUX | Agent principal Antigravity (conversation unique `32a26ac2-dede-4bc4-add7-27a5ad97b460`) | Développement backend/frontend (Parcours A), diagnostics KVM/SSH, consoles noVNC/SPICE, Cloud-Init, topologie SVG, QGA, refonte du déploiement et publication GitHub | 38 requêtes utilisateur, 432 appels de modèle (373 `gemini-4-hydrogen-high`, 59 `gemini-4-neon-high`, 10 transitions `exit_plan_mode`) du 30/11 au 13/12/2026 | 
@@ -44,7 +42,6 @@ Le projet utilise des abonnements payants avec un quota d’utilisation renouvel
 
 | Membre | Abonnement et période | Dépense réelle imputée au projet | Crédits/API/agents supplémentaires | Tokens |
 | --- | --- | --- | --- | --- |
-| Rèmi IROKO | Non disponible | Non disponible | Non disponible | Non disponible |
 | Ahmed | Payant, détails non disponibles | Non disponible | Non disponible | Non disponible |
 | ENZO LAVAUX | Abonnement payant `23 €/mois` (dates exactes de période et partage éventuel à préciser) | `23 €/mois` (abonnement mensuel, sans proratisation) | Aucun achat supplémentaire renseigné (quota inclus 5h) | `8 606 504` input / `103 018 090` cache read / `692 434` output (conversation unique confirmée, mesurés jusqu'au tour de bilan) |
 | Suzy | Non disponible | Non disponible | Non disponible | Non disponible |
@@ -56,4 +53,4 @@ Compter chaque paiement une seule fois dans le total du groupe. Les crédits inc
 
 Enzo a fourni deux identifiants de modèles, les appels et les tokens de sa conversation Antigravity. Les journaux détaillés correspondants peuvent être conservés comme preuve après anonymisation. L’abonnement est de 23 €/mois ; le montant total payé pour la période du projet et le caractère personnel ou partagé restent à confirmer.
 
-Les inventaires complets des modèles, agents, exécutions et dépenses d’Ahmed, de Suzy et de Rèmi sont non disponibles. Les dépenses nécessitent montant, devise, période et éventuel partage. Le [message de collecte](collecte-contributions.md) permet de recueillir le bilan Antigravity et les précisions individuelles. L’accessibilité publique du lien du plugin reste à confirmer.
+Les inventaires complets des modèles, agents, exécutions et dépenses d’Ahmed et de Suzy sont non disponibles. Les dépenses nécessitent montant, devise, période et éventuel partage. Le [message de collecte](collecte-contributions.md) permet de recueillir le bilan Antigravity et les précisions individuelles. L’accessibilité publique du lien du plugin reste à confirmer.

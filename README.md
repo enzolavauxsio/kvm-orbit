@@ -1,6 +1,6 @@
 # KVM Orbit
 
-Version **1.0.0**. [Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA). [Historique des versions](CHANGELOG.md)
+Version **1.0.0**. [Voir la vidéo de présentation — 15 minutes](https://youtu.be/rztVNNmVIwA). [Historique des versions](CHANGELOG.md)
 
 Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM, réalisée pour le parcours A du TP final « Développement d’une solution basée sur KVM ».
 
@@ -57,4 +57,4 @@ Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) d�
 
 La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion. [État des preuves](docs/exigences-validation.md)
 
-Les contributions sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement à 23 €/mois. Les données financières indisponibles et les limites techniques sont indiquées dans le bilan IA et la matrice de validation. Un extrait réel de journal anonymisé reste à joindre. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
+Les contributions sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement à 23 €/mois. Les données financières indisponibles et les limites techniques sont indiquées dans le bilan IA et la matrice de validation. Un [extrait anonymisé du journal d’audit](docs/exemple-journal.md) est joint. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.

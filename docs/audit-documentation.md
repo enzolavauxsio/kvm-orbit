@@ -34,7 +34,7 @@ Le dépôt du plugin fourni par l’équipe est cité dans le bilan IA. Sa visib
 
 La lecture GitHub confirme la publication initiale privée, devenue publique au contrôle précédant la fusion, les sources frontend et backend, Infrastructure, les modèles et les tests référencés. Les scripts npm sont définis dans `frontend/package.json`. Le point d’entrée complet est `app.infrastructure.application:app`. Les schémas décrivent les composants présents dans les sources. Leur rendu graphique doit être contrôlé dans GitHub avant remise.
 
-La structure du rapport couvre objectif, exigences, livrables, bilan IA et barème. Le barème totalise 20 points et l’équipe de quatre personnes respecte la limite de quatre. La vidéo est réalisée et référencée. Sa durée effective reste à vérifier par rapport au maximum de 15 minutes.
+La structure du rapport couvre objectif, exigences, livrables, bilan IA et barème. Le barème totalise 20 points et l’équipe de quatre personnes respecte la limite de quatre. La vidéo est réalisée et référencée. La durée communiquée pour la version remise est de 15 minutes.
 
 Ahmed a pris en charge les interventions Ubuntu et Infrastructure, les corrections et l’intégration. Suzy a participé aux idées, aux prompts et à la préparation documentaire avec Claude. Enzo a développé le socle de la plateforme avec Antigravity, préparé le déploiement et publié le dépôt.
 
@@ -55,8 +55,8 @@ Ces constats documentaires ne constituent pas une correction du code. Les réser
 | Bilan IA | Confirmer modèles, missions, exécutions, dépenses, devises, périodes et consommations accessibles |
 | Plugin | Vérifier le lien public fourni et la signature d’auteur souhaitée |
 | Résultats finaux | Fournir commit, commande, date, environnement et sortie des tests et du build de la version remise |
-| Démonstration | Cloud-Init retenu comme fonction avancée, vérifier la preuve d’erreur et joindre le journal anonymisé |
-| Vidéo | Lien intégré, vérifier la durée et les éléments du sujet dans le montage |
+| Démonstration | Cloud-Init retenu comme fonction avancée, vérifier la preuve d’erreur et journal anonymisé joint |
+| Vidéo | Lien intégré, durée communiquée de 15 minutes, résumé thématique actualisé |
 | Accès | Confirmer les droits d’écriture de Suzy et transmettre le lien public au formateur |
 | Documentation | Version de remise réunie dans main, vérifier le rendu des deux schémas |
 
@@ -74,4 +74,8 @@ La version `1.0.0-rc.1` marque la réunion documentaire. La vidéo est réalisé
 
 ## Finalisation de la version 1.0.0 — 14 décembre 2026
 
-Rèmi IROKO est ajouté en tête des contributeurs et le nombre de membres est harmonisé à quatre. La vidéo réalisée est référencée dans le README et les documents de présentation. `VERSION` identifie la version de remise `1.0.0`. Les limites techniques et les informations IA non disponibles restent explicites. Le conducteur détaillé est conservé localement. Le contenu et la durée du montage n’ont pas été contrôlés par les outils pendant cette finalisation.
+Rèmi IROKO est ajouté en tête des contributeurs et le nombre de membres est harmonisé à quatre. La vidéo réalisée est référencée dans le README et les documents de présentation. `VERSION` identifie la version de remise `1.0.0`. Les limites techniques et les informations IA non disponibles restent explicites. Le conducteur détaillé est conservé localement. La durée de 15 minutes est renseignée pour la version remise. Le visionnage complet n’a pas été réalisé avec les outils de cette revue.
+
+## Contrôle de présentation du 14 décembre 2026
+
+Le lien YouTube et la durée de 15 minutes sont renseignés. La page vidéo contient un résumé thématique court. Rèmi IROKO figure dans la liste des contributeurs. Un exemple de journal est ajouté à partir de deux événements visibles dans la capture Audit & RBAC de l’application, avec anonymisation des identifiants. Les limites techniques et les informations IA non disponibles restent explicites.

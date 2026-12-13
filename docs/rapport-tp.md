@@ -18,7 +18,7 @@ La [matrice des exigences](exigences-validation.md) relie chaque attente du suje
 
 Le déploiement comprend une VM hôte Ubuntu, Nginx, FastAPI, SQLite, libvirt et QEMU. Le frontend principal utilise React/TypeScript. L’extension Infrastructure est chargée par le point d’entrée applicatif dédié.
 
-Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les contributions de Rèmi IROKO, d’Ahmed, d’Enzo et de Suzy sont détaillées dans [le document dédié](contributions.md).
+Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les contributeurs et les contributions documentées sont présentés dans [le document dédié](contributions.md).
 
 ## 4. Fonctionnalité avancée
 
@@ -30,7 +30,7 @@ La présentation aborde également la supervision ciblée, les alertes et QEMU G
 
 ### Vidéo de présentation
 
-La vidéo est réalisée. Elle présente la plateforme, le déploiement depuis un template, le stockage, les réseaux et leur topologie, Infrastructure, la supervision, les alertes, le RBAC et QEMU Guest Agent. Le [résumé thématique](video.md) décrit son contenu.
+La vidéo de 15 minutes présente la vue d’ensemble de KVM Orbit, les machines virtuelles et leur configuration, le stockage et les snapshots planifiés, les réseaux et leur topologie, Infrastructure, la supervision et les alertes, le RBAC et QEMU Guest Agent. Le [résumé thématique](video.md) donne accès à l’enregistrement.
 
 [Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA)
 
@@ -38,7 +38,7 @@ La vidéo est réalisée. Elle présente la plateforme, le déploiement depuis u
 
 Le dépôt doit être accessible au formateur et contenir le code source complet, les instructions d’installation et de lancement, les configurations nécessaires, un schéma d’architecture, les tests, un exemple de journal anonymisé, les limites, les contributions et le bilan IA.
 
-Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo est réalisée et son lien est intégré au dépôt. Un extrait réel de journal anonymisé reste à joindre. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
+Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo est réalisée et son lien est intégré au dépôt. Un [extrait anonymisé du journal d’audit](exemple-journal.md) est joint. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
 
 ## 6. Bilan des IA utilisées
 

@@ -12,13 +12,13 @@ Revue documentaire du 13 décembre 2026 à partir du sujet fourni, de la version
 | Stockage, réseau et snapshots | Routeurs dédiés, tests réseau/stockage et snapshots | Sources présentes ; captures et résultats de démonstration à archiver |
 | Interface utilisable | Sources React, tests frontend et Infrastructure | Contrôle navigateur Infrastructure historique ; version réunie à confirmer |
 | Erreurs et opérations sensibles | Schémas, contrôles de rôles, confirmations et retours arrière | Preuve du contrôle d’erreur à conserver |
-| Journalisation et persistance | Audit, SQLite, définitions libvirt et état du helper | Extrait réel anonymisé demandé par le sujet à fournir |
+| Journalisation et persistance | Audit, SQLite, définitions libvirt et état du helper | Extrait anonymisé joint dans `exemple-journal.md` |
 | Tests et documentation | `backend/tests/`, tests frontend, tests de déploiement et documents | Sources inspectées ; plusieurs résultats rapportés selon la version |
 | Fonctionnalité avancée | Provisioning Cloud-Init, supervision et réseau avancé | Déploiement automatisé Cloud-Init présenté |
 | Composants réutilisés et contributions | Architecture et contributions | Quatre contributeurs mentionnés, rôles documentés selon les informations disponibles |
 | Code source et configurations | Backend, frontend réuni, scripts et modèles | Présence contrôlée sur GitHub ; installation vierge à valider |
 | Bilan IA | Outils, agents, méthode documentaire, source du plugin | Montants, modèles complets et consommations non disponibles |
-| Vidéo de 15 minutes maximum | Vidéo référencée dans `video.md` | Vidéo réalisée, durée et critères du montage à vérifier avant remise |
+| Vidéo de 15 minutes maximum | Vidéo référencée dans `video.md` | Vidéo réalisée, durée de 15 minutes et lien fournis |
 | Dépôt accessible au formateur | Dépôt public publié | Accès public en lecture confirmé par les métadonnées GitHub |
 
 ## Résultats disponibles
@@ -46,7 +46,7 @@ Utiliser un réseau de démonstration dédié. Saisir une plage DHCP extérieure
 - Archiver les résultats frontend reçus pour `81383b4` et compléter la suite backend de la version remise.
 - Fonctionnement réel de la topologie corrigée, du Guest Agent réseau et de la connectivité bridge/VLAN externe.
 - Cycle réel d’installation, mise à jour et retour arrière du script, notamment lecture du `.env` et première migration.
-- Extrait réel de journal anonymisé. La vidéo est réalisée et référencée.
+- L’extrait de journal anonymisé est joint. La vidéo de 15 minutes est réalisée et référencée.
 - Transmission du lien public au formateur et confirmation des contributions et coûts.
 
 La revue actuelle ne modifie pas l’environnement actif. Les validations opérationnelles sont décrites pour une exécution ultérieure autorisée. [Détail des limites](historique-et-limites.md)
