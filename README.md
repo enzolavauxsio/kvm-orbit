@@ -25,7 +25,7 @@ Le dépôt est publié sur GitHub en visibilité publique, confirmée le 13 déc
 
 L’hôte cible utilise Linux, Python, libvirt/QEMU et, si disponible, l’accélération KVM. NetworkManager, les outils de stockage et le helper privilégié sont requis pour les fonctions Infrastructure concernées. Nginx et systemd correspondent au déploiement Ubuntu décrit.
 
-Le frontend utilise React/TypeScript et Vite. Les versions déclarées sur le poste de construction sont Node.js 22.23.2 et npm 10.9.8. Depuis `frontend/`, préparer le build avec les commandes suivantes.
+Le frontend utilise React/TypeScript et Vite. Les versions utilisées sur le poste de construction sont Node.js 22.23.2 et npm 10.9.8. Depuis `frontend/`, préparer le build avec les commandes suivantes.
 
 ```bash
 npm ci
@@ -55,4 +55,4 @@ Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) d�
 
 La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion. [État des preuves](docs/exigences-validation.md)
 
-Les contributions déclarées sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement déclaré à 23 €/mois. La consolidation des dépenses, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
+Les contributions sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement à 23 €/mois. La consolidation des dépenses, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.

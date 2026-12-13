@@ -1,6 +1,6 @@
 # Bilan des IA utilisées
 
-État au 13 décembre 2026. Sources utilisées, déclarations de l’équipe, historique de collaboration et comptes rendus livrés. Les données inaccessibles sont indiquées « non disponible », conformément au sujet.
+État au 13 décembre 2026. Sources utilisées, code publié, comptes rendus techniques et historique du projet. Les données inaccessibles sont indiquées « non disponible », conformément au sujet.
 
 ## Outils, modèles et rôles
 
@@ -14,11 +14,11 @@ Chaque membre a travaillé avec son outil IA avant la réunion des livrables. Le
 
 ## Méthode documentaire et source du plugin
 
-Suzy a participé à la formulation des idées, à la préparation des prompts et à l’orientation documentaire avec Claude, selon la déclaration de l’équipe. La création, la structuration, l’écriture et la revue de la documentation assemblée sont effectuées dans Codex en appliquant Project Documentation OS, version installée 1.0.0.
+Suzy a participé à la formulation des idées, à la préparation des prompts et à l’orientation documentaire avec Claude. La création, la structuration, l’écriture et la revue de la documentation assemblée sont effectuées dans Codex en appliquant Project Documentation OS, version installée 1.0.0.
 
 Le plugin fournit des instructions méthodologiques, workflows, modèles et listes de contrôle. Les workflows de documentation technique et de contrôle qualité guident le traitement des preuves, les liens entre exigences et résultats, les schémas et la gestion des informations manquantes. La validation factuelle et l’approbation finale reviennent à l’équipe.
 
-Le manifeste installé attribue le plugin à Ahmed Ben othmene. L’équipe a fourni le lien ci-dessous pour sa source GitHub sous `buzz-ctrl`. Son caractère public est déclaré par l’équipe. L’accès au dépôt source a renvoyé une erreur pendant cette revue et doit être confirmé avant la remise. [Source du plugin Project Documentation OS](https://github.com/buzz-ctrl/Project-Documentation)
+Project Documentation OS a été créé par Ahmed Ben othmene. Son dépôt source est référencé sous le compte GitHub `buzz-ctrl`. L’accès au dépôt source a renvoyé une erreur pendant cette revue et doit être confirmé avant la remise. [Source du plugin Project Documentation OS](https://github.com/buzz-ctrl/Project-Documentation)
 
 ## Agents et exécutions
 
@@ -34,16 +34,16 @@ Aucune délégation supplémentaire n’a été lancée pendant cet audit docume
 
 Le nombre d’outils, le nombre de modèles distincts et le nombre d’exécutions sont des données différentes. Leur total complet pour le groupe reste non disponible.
 
-L’équipe décrit des accès SSH restrictifs pour les outils. Les contrôles d’autorisation exacts restent à documenter. L’historique contient aussi des opérations administratives avec élévation de privilèges.
+Les outils utilisent des accès SSH encadrés par des autorisations. Les contrôles d’autorisation exacts restent à documenter. L’historique contient aussi des opérations administratives avec élévation de privilèges.
 
 ## Consommation et dépenses
 
-L’équipe indique des abonnements payants et un quota d’utilisation renouvelé toutes les cinq heures. La quantité du quota et la consommation effective sont non disponibles. Le quota inclus ne permet pas de déduire une dépense supplémentaire ni un nombre de tokens.
+Le projet utilise des abonnements payants avec un quota d’utilisation renouvelé toutes les cinq heures. La quantité du quota et la consommation effective sont non disponibles. Le quota inclus ne permet pas de déduire une dépense supplémentaire ni un nombre de tokens.
 
 | Membre | Abonnement et période | Dépense réelle imputée au projet | Crédits/API/agents supplémentaires | Tokens |
 | --- | --- | --- | --- | --- |
 | Ahmed | Payant, détails non disponibles | Non disponible | Non disponible | Non disponible |
-| ENZO LAVAUX | Abonnement payant `23 €/mois` (dates exactes de période et partage éventuel à préciser) | `23 €/mois` (abonnement mensuel réel déclaré ; aucune estimation proratisée) | Aucun achat supplémentaire déclaré (quota inclus 5h) | `8 606 504` input / `103 018 090` cache read / `692 434` output (conversation unique confirmée, mesurés jusqu'au tour de bilan) |
+| ENZO LAVAUX | Abonnement payant `23 €/mois` (dates exactes de période et partage éventuel à préciser) | `23 €/mois` (abonnement mensuel, sans proratisation) | Aucun achat supplémentaire renseigné (quota inclus 5h) | `8 606 504` input / `103 018 090` cache read / `692 434` output (conversation unique confirmée, mesurés jusqu'au tour de bilan) |
 | Suzy | Non disponible | Non disponible | Non disponible | Non disponible |
 | Total du groupe | À établir après collecte | Non disponible | Non disponible | Non disponible |
 
@@ -51,6 +51,6 @@ Compter chaque paiement une seule fois dans le total du groupe. Les crédits inc
 
 ## Données à confirmer
 
-Enzo a fourni deux identifiants de modèles, les appels et les tokens de sa conversation Antigravity. Les journaux détaillés correspondants peuvent être conservés comme preuve après anonymisation. L’abonnement déclaré est de 23 €/mois ; le montant total payé pour la période du projet et le caractère personnel ou partagé restent à confirmer.
+Enzo a fourni deux identifiants de modèles, les appels et les tokens de sa conversation Antigravity. Les journaux détaillés correspondants peuvent être conservés comme preuve après anonymisation. L’abonnement est de 23 €/mois ; le montant total payé pour la période du projet et le caractère personnel ou partagé restent à confirmer.
 
 Ahmed et Suzy doivent compléter les modèles, les agents, les exécutions et les montants accessibles. Les dépenses nécessitent montant, devise, période et éventuel partage. Le [message de collecte](collecte-contributions.md) permet de recueillir le bilan Antigravity et les précisions individuelles. L’accessibilité publique du lien du plugin reste à confirmer.

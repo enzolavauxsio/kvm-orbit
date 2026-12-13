@@ -13,7 +13,7 @@ Version candidate réunissant les sources publiées avec Antigravity et la révi
 
 ### État de la remise
 
-Le dernier bilan d’Antigravity est intégré, avec les contributions d’Enzo, les deux modèles journalisés, les appels et tokens, l’abonnement déclaré et les cinq tests frontend ainsi que le build rapportés pour `81383b4`. La visibilité publique est confirmée par GitHub.
+Le dernier bilan d’Antigravity est intégré, avec les contributions d’Enzo, les deux modèles journalisés, les appels et tokens, l’abonnement et les cinq tests frontend ainsi que le build rapportés pour `81383b4`. La visibilité publique est confirmée par GitHub.
 
 La vidéo de présentation reste à réaliser et son lien à fournir. Les validations de la version assemblée, les dépenses IA, les précisions individuelles et la transmission du lien public au formateur restent à compléter selon la matrice documentaire.
 

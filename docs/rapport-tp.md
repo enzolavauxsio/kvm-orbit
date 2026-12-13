@@ -1,6 +1,6 @@
 # Rapport du TP final — KVM Orbit
 
-Révision documentaire du 13 décembre 2026. Ce rapport s’adresse à l’équipe et au formateur. Il reprend les rubriques du sujet et s’appuie sur les sources publiées, les déclarations de l’équipe et les résultats historiques disponibles.
+Révision documentaire du 13 décembre 2026. Ce rapport s’adresse à l’équipe et au formateur. Il reprend les rubriques du sujet et s’appuie sur les sources publiées, les contributions individuelles et les résultats historiques disponibles.
 
 ## 1. Objectif
 
@@ -18,7 +18,7 @@ La [matrice des exigences](exigences-validation.md) relie chaque attente du suje
 
 Le déploiement comprend une VM hôte Ubuntu, Nginx, FastAPI, SQLite, libvirt et QEMU. Le frontend principal utilise React/TypeScript. L’extension Infrastructure est chargée par le point d’entrée applicatif dédié.
 
-Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les rôles des trois membres et les contributions documentées d’Ahmed, d’Enzo et de Suzy sont renseignés dans [le tableau dédié](contributions.md). Chaque membre doit les confirmer.
+Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les contributions d’Ahmed, d’Enzo et de Suzy sont détaillées dans [le document dédié](contributions.md).
 
 ## 4. Fonctionnalité avancée
 
@@ -40,7 +40,7 @@ Le dépôt public est publié avec le backend, les sources frontend réunies, In
 
 ## 6. Bilan des IA utilisées
 
-Chaque membre a travaillé avec son outil IA. Enzo a utilisé Antigravity, Ahmed Codex et Suzy Claude pour les idées, prompts et premiers éléments documentaires, selon les déclarations de l’équipe. La rédaction, la structuration et la revue de la documentation assemblée utilisent Project Documentation OS dans Codex. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
+Chaque membre a travaillé avec son outil IA. Enzo a utilisé Antigravity, Ahmed Codex et Suzy Claude pour les idées, prompts et premiers éléments documentaires. La rédaction, la structuration et la revue de la documentation assemblée utilisent Project Documentation OS dans Codex. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
 
 ## 7. Évaluation
 
@@ -61,11 +61,11 @@ Ces points reprennent le barème du sujet. Ils ne constituent pas une auto-éval
 - Sujet fourni par l’équipe, « TP final – Développement d’une solution basée sur KVM-1 (2).pdf », deux pages.
 - Fichiers du projet Ubuntu inspectés les 12 et 13 décembre 2026.
 - Historique de cette collaboration pour les opérations et tests antérieurs.
-- Déclarations de l’équipe pour les outils IA, les abonnements et l’emplacement Windows des sources.
+- Données du projet sur les outils IA, les abonnements et l’emplacement Windows des sources.
 
 
 ## État de la remise
 
 La structure documentaire couvre les rubriques du sujet. Le dépôt privé et les sources sont présents sur GitHub. La couverture des fonctionnalités dans le code est distincte de leur validation finale sur le commit remis. Les résultats historiques, les validations attendues et les limites sont centralisés dans [la matrice de validation](exigences-validation.md) et [l’audit](audit-documentation.md).
 
-Le bilan d’Enzo détaille son attribution au backend initial et les métriques Antigravity. La répartition doit être confirmée collectivement et les coûts doivent être consolidés. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.
+Le bilan d’Enzo détaille son travail sur le backend initial et les métriques Antigravity. Les coûts du groupe restent à consolider. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.

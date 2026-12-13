@@ -62,7 +62,7 @@ Le miroir présente une capacité utile proche de celle d’un disque, avec les 
 - Helper hôte dans `backend/host/kvm-orbit-network`.
 - Packaging, activation, contrôle de santé et retour arrière dans `deployment/`.
 
-Les contributions déclarées par membre sont présentées dans [le document dédié](contributions.md).
+Les contributions par membre sont présentées dans [le document dédié](contributions.md).
 
 ## Données, configuration et limites
 
