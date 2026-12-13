@@ -1,6 +1,6 @@
-# Compléter les contributions et le bilan IA
+# Suivi des données complémentaires
 
-Les rôles figurent dans [les contributions](contributions.md). Le bilan Antigravity reçu a déjà fourni les tâches d’Enzo, ses modèles et métriques, son abonnement et les résultats frontend. Les demandes ci-dessous servent à confirmer et compléter les preuves, la période de facturation et les attributions. Les renseignements complémentaires doivent provenir des membres et de leurs historiques.
+Les quatre contributeurs figurent dans [les contributions](contributions.md). Les informations IA de Rèmi IROKO sont non disponibles. Le bilan Antigravity reçu a déjà fourni les tâches d’Enzo, ses modèles et métriques, son abonnement et les résultats frontend. Les demandes ci-dessous servent à confirmer et compléter les preuves, la période de facturation et les attributions. Les renseignements complémentaires doivent provenir des membres et de leurs historiques.
 
 ## Message à transmettre à Antigravity avec Enzo
 

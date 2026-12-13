@@ -1,10 +1,12 @@
 # KVM Orbit
 
-Version candidate **1.0.0-rc.1**. La vidéo de présentation reste à fournir. [Historique des versions](CHANGELOG.md)
+Version **1.0.0**. [Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA). [Historique des versions](CHANGELOG.md)
 
 Plateforme web d’administration de machines virtuelles utilisant l’écosystème KVM, réalisée pour le parcours A du TP final « Développement d’une solution basée sur KVM ».
 
-Équipe composée d’Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT. Chaque membre a travaillé avec son outil IA et partagé ses livrables pour l’intégration.
+Contributeurs, Rèmi IROKO, Ahmed Ben othmene, ENZO LAVAUX et Suzy LANDOU DUSSAINT.
+
+Ahmed, Enzo et Suzy ont travaillé avec leurs outils IA et partagé leurs livrables pour l’intégration.
 
 Le dépôt est publié sur GitHub en visibilité publique, confirmée le 13 décembre 2026. Les sources backend, frontend et Infrastructure, les tests, les modèles de configuration et les scripts de déploiement y sont réunis. Le formateur dispose d’un accès public en lecture. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
 
@@ -18,7 +20,7 @@ Le dépôt est publié sur GitHub en visibilité publique, confirmée le 13 déc
 - [Contributions individuelles](docs/contributions.md)
 - [Bilan IA et outil documentaire](docs/bilan-ia.md)
 - [Organisation du dépôt](docs/organisation-depot.md)
-- [Préparation de la vidéo](docs/video.md)
+- [Présentation vidéo](docs/video.md)
 - [Audit documentaire et validations attendues](docs/audit-documentation.md)
 
 ## Dépendances et installation
@@ -55,4 +57,4 @@ Le [guide du script de déploiement](deployment/GUIDE_DEPLOIEMENT_COMPLET.md) d�
 
 La présence des sources a été contrôlée sur GitHub. Les résultats disponibles concernent plusieurs étapes du projet et plusieurs environnements. Antigravity rapporte, pour le commit `81383b4` sur Windows avec Node.js `22.23.2` et npm `10.9.8`, la réussite de `npm ci` (138 paquets), `npm test` (3 fichiers, 5 tests réussis) et `npm run build` (Vite `6.4.6`, 5,79 secondes). Ces résultats sont déclarés dans son ajout du 13 décembre 2026 et n’ont pas été réexécutés par Codex pendant la fusion. [État des preuves](docs/exigences-validation.md)
 
-Les contributions sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement à 23 €/mois. La consolidation des dépenses, les preuves finales, un extrait réel de journal anonymisé et la vidéo restent à compléter. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.
+Les contributions sont renseignées. Le bilan d’Enzo comporte désormais ses modèles, appels et tokens rapportés ainsi qu’un abonnement à 23 €/mois. Les données financières indisponibles et les limites techniques sont indiquées dans le bilan IA et la matrice de validation. Un extrait réel de journal anonymisé reste à joindre. Le `.gitignore` exclut les données locales et les secrets usuels. La revue de la totalité de l’historique Git reste à établir.

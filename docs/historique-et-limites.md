@@ -28,7 +28,7 @@ L’extension d’un disque virtuel peut nécessiter l’agrandissement de la pa
 - Validation Ubuntu du provisioning incomplète dans l’historique, avec délai de connexion SSH dépassé.
 - Retour arrière manuel du bridge testé historiquement ; expiration automatique du délai de 180 secondes non chronométrée dans le test rapporté.
 - Dernières protections du clonage revues syntaxiquement ; nouvel essai de clonage réel non effectué après ces ajouts.
-- Exemple de journal anonymisé, vidéo et coûts IA à compléter. Les rôles individuels sont renseignés dans les contributions et attendent une confirmation par les membres.
+- La vidéo est réalisée et référencée. Les quatre contributeurs sont mentionnés. Un extrait de journal anonymisé reste à joindre. Les données IA non disponibles sont indiquées dans le bilan.
 
 Les corrections de topologie traitent certaines erreurs par une réponse HTTP 503. Le frontend affiche alors une erreur de chargement. Les débits inconnus des liens sont représentés par une absence de valeur. Les réseaux synthétiques sont représentés de manière conservatrice avec un état inactif ; leur état physique réel demande une détection complémentaire.
 

@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 1.0.0 — 14 décembre 2026
+
+Version de remise réunie dans `main`.
+
+- Ajout de Rèmi IROKO en tête des contributeurs.
+- Finalisation de la documentation avec Project Documentation OS.
+- Présentation vidéo réalisée et lien ajouté au README et aux documents.
+- Passage du fichier `VERSION` à `1.0.0`.
+
+[Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA)
+
+Les limites techniques et les données IA non disponibles restent explicites. Le conducteur détaillé est conservé localement. Cette version ne constitue pas un nouveau résultat de test ou de déploiement.
+
+
 ## 1.0.0-rc.1 — 13 décembre 2026
 
 Version candidate réunissant les sources publiées avec Antigravity et la révision documentaire réalisée avec Codex et Project Documentation OS.

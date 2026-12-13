@@ -1,11 +1,22 @@
-# Vidéo de présentation
+# Présentation vidéo
 
-La vidéo reste à réaliser. Le lien final sera ajouté après l’enregistrement.
+La vidéo de présentation accompagne la version `1.0.0` de KVM Orbit.
 
-Le sujet demande une durée maximale de 15 minutes avec une intervention de chaque membre, une démonstration réelle, une erreur volontaire et sa prise en charge, les tests, les difficultés, les limites et le bilan IA avec les dépenses disponibles.
+[Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA)
 
-Le conducteur détaillé de tournage est conservé localement à la demande de l’équipe. Le dépôt conserve ici le statut du livrable.
+## Thèmes présentés
 
-Le formateur doit pouvoir accéder à la vidéo et au dépôt public. [Dépôt du projet](https://github.com/enzolavauxsio/kvm-orbit)
+- Vue d’ensemble de la plateforme et architecture.
+- Déploiement d’une VM depuis un template Cloud-Init et choix de ses paramètres.
+- Gestion du stockage, des volumes et des snapshots planifiés.
+- Réseaux virtuels, adressage et topologie des VM.
+- Infrastructure, matériel VM, bridges, VLAN, redirections NAT et suivi des opérations.
+- Supervision de l’hyperviseur et d’une VM ciblée, seuils et alertes.
+- Utilisateurs, rôles RBAC et journal d’audit.
+- QEMU Guest Agent et informations de la machine invitée.
 
-État de préparation du projet dans [VERSION](../VERSION) et [l’historique des versions](../CHANGELOG.md).
+Les résultats techniques et leurs limites sont détaillés dans [la matrice de validation](exigences-validation.md). Les outils et dépenses IA figurent dans [le bilan IA](bilan-ia.md).
+
+Le conducteur détaillé est conservé localement. Ce document présente un résumé thématique.
+
+[Dépôt public du projet](https://github.com/enzolavauxsio/kvm-orbit) · [Version](../VERSION) · [Historique des versions](../CHANGELOG.md)

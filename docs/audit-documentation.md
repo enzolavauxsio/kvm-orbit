@@ -34,7 +34,7 @@ Le dépôt du plugin fourni par l’équipe est cité dans le bilan IA. Sa visib
 
 La lecture GitHub confirme la publication initiale privée, devenue publique au contrôle précédant la fusion, les sources frontend et backend, Infrastructure, les modèles et les tests référencés. Les scripts npm sont définis dans `frontend/package.json`. Le point d’entrée complet est `app.infrastructure.application:app`. Les schémas décrivent les composants présents dans les sources. Leur rendu graphique doit être contrôlé dans GitHub avant remise.
 
-La structure du rapport couvre objectif, exigences, livrables, bilan IA et barème. Le barème totalise 20 points et l’équipe de trois personnes respecte la limite de quatre. La vidéo proposée dure 14 minutes 30 secondes, sous le maximum de 15 minutes.
+La structure du rapport couvre objectif, exigences, livrables, bilan IA et barème. Le barème totalise 20 points et l’équipe de quatre personnes respecte la limite de quatre. La vidéo est réalisée et référencée. Sa durée effective reste à vérifier par rapport au maximum de 15 minutes.
 
 Ahmed a pris en charge les interventions Ubuntu et Infrastructure, les corrections et l’intégration. Suzy a participé aux idées, aux prompts et à la préparation documentaire avec Claude. Enzo a développé le socle de la plateforme avec Antigravity, préparé le déploiement et publié le dépôt.
 
@@ -55,14 +55,14 @@ Ces constats documentaires ne constituent pas une correction du code. Les réser
 | Bilan IA | Confirmer modèles, missions, exécutions, dépenses, devises, périodes et consommations accessibles |
 | Plugin | Vérifier le lien public fourni et la signature d’auteur souhaitée |
 | Résultats finaux | Fournir commit, commande, date, environnement et sortie des tests et du build de la version remise |
-| Démonstration | Choisir la fonction avancée, enregistrer l’erreur volontaire et l’extrait réel de journal anonymisé |
-| Vidéo | Répartir les interventions et fournir le lien final |
+| Démonstration | Cloud-Init retenu comme fonction avancée, vérifier la preuve d’erreur et joindre le journal anonymisé |
+| Vidéo | Lien intégré, vérifier la durée et les éléments du sujet dans le montage |
 | Accès | Confirmer les droits d’écriture de Suzy et transmettre le lien public au formateur |
-| Documentation | Relire les modifications de cette branche et vérifier le rendu des deux schémas |
+| Documentation | Version de remise réunie dans main, vérifier le rendu des deux schémas |
 
 ## Contrôles documentaires
 
-Les quinze fichiers Markdown de cette révision ont passé le contrôle des liens relatifs par rapport aux fichiers du dépôt et aux nouveaux documents. Les blocs de code ont des délimiteurs équilibrés. Les liens externes au dépôt privé dépendent des droits des lecteurs. Les noms de fichiers, les commandes npm et les états historiques sont rapprochés des sources consultées. Les résultats numériques historiques ne sont pas cumulés.
+Les quinze fichiers Markdown de cette révision ont passé le contrôle des liens relatifs par rapport aux fichiers du dépôt et aux nouveaux documents. Les blocs de code ont des délimiteurs équilibrés. Le dépôt est public et les liens externes dépendent de la disponibilité de leur cible. Les noms de fichiers, les commandes npm et les états historiques sont rapprochés des sources consultées. Les résultats numériques historiques ne sont pas cumulés.
 
 La revue actuelle porte sur la documentation et les sources nécessaires à son contrôle. L’exhaustivité fonctionnelle et la sécurité de tout l’historique Git demandent des vérifications distinctes.
 
@@ -70,4 +70,8 @@ La revue actuelle porte sur la documentation et les sources nécessaires à son 
 
 Antigravity a ajouté directement sur `main` le commit `5012c4c2c3ded27778e2b3bce8208381287ff9b6`. Les quatre documents concernés apportent les tâches d’Enzo, deux identifiants de modèles, les appels et tokens rapportés, l’abonnement et les résultats du frontend assemblé. Ces données ont été intégrées aux contributions d’Ahmed et de Suzy et aux corrections de l’audit. Les métadonnées GitHub confirment désormais une visibilité publique.
 
-La version `1.0.0-rc.1` marque la réunion documentaire. La vidéo reste à fournir. Les résultats rapportés ne sont pas réexécutés pendant la fusion.
+La version `1.0.0-rc.1` marque la réunion documentaire. La vidéo est réalisée et accessible depuis la page de présentation vidéo. Les résultats rapportés ne sont pas réexécutés pendant la fusion.
+
+## Finalisation de la version 1.0.0 — 14 décembre 2026
+
+Rèmi IROKO est ajouté en tête des contributeurs et le nombre de membres est harmonisé à quatre. La vidéo réalisée est référencée dans le README et les documents de présentation. `VERSION` identifie la version de remise `1.0.0`. Les limites techniques et les informations IA non disponibles restent explicites. Le conducteur détaillé est conservé localement. Le contenu et la durée du montage n’ont pas été contrôlés par les outils pendant cette finalisation.

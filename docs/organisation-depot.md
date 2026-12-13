@@ -61,7 +61,7 @@ Transmettre au formateur l’URL du dépôt public pour l’accès en lecture. L
 
 ## État de cette révision documentaire
 
-La révision documentaire est réunie avec les sources publiées dans `main`. Le fichier `VERSION` identifie l’état candidat `1.0.0-rc.1` et `CHANGELOG.md` décrit son périmètre. La vidéo reste à fournir. Le [rapport d’audit](audit-documentation.md) recense les modifications et les validations restantes.
+La révision documentaire est réunie avec les sources publiées dans `main`. Le fichier `VERSION` identifie la version de remise `1.0.0` et `CHANGELOG.md` décrit son périmètre. La vidéo est réalisée et accessible depuis la page de présentation vidéo. Le [rapport d’audit](audit-documentation.md) recense les modifications et les validations restantes.
 
 ## Vérification de la copie assemblée
 

@@ -1,9 +1,10 @@
 # Contributions de l’équipe
 
-Déclarations de l’équipe et historique de collaboration examinés le 13 décembre 2026. Les trois membres travaillent chacun avec un outil IA, puis réunissent leurs livrables. L’outil assiste le travail du membre responsable.
+Déclarations de l’équipe et historique de collaboration examinés le 13 décembre 2026. Le projet réunit quatre contributeurs. Ahmed, Enzo et Suzy ont travaillé avec leurs outils IA, puis réuni leurs livrables. L’outil assiste le travail du membre responsable.
 
 | Membre | Compte GitHub connu | Outil IA | Contribution documentée |
 | --- | --- | --- | --- |
+| Rèmi IROKO | Non renseigné | Non renseigné | Non détaillée |
 | Ahmed Ben othmene | `buzz-ctrl` | Codex | Diagnostic et évolution de l’installation Ubuntu, stockage, provisioning, réseau Infrastructure, intégration et revue technique, préparation et audit documentaire |
 | ENZO LAVAUX | `enzolavauxsio` | Antigravity | Socle backend/frontend Parcours A, consoles, Cloud-Init, topologie, QGA, déploiement, tests de la copie assemblée et publication |
 | Suzy LANDOU DUSSAINT | `HolyDove` indiqué dans la capture d’invitation | Claude | Idées, préparation des prompts, orientation et préparation de la documentation, premiers contenus assistés par Claude |

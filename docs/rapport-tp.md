@@ -1,6 +1,6 @@
 # Rapport du TP final — KVM Orbit
 
-Révision documentaire du 13 décembre 2026. Ce rapport s’adresse à l’équipe et au formateur. Il reprend les rubriques du sujet et s’appuie sur les sources publiées, les contributions individuelles et les résultats historiques disponibles.
+Version de remise 1.0.0 du 14 décembre 2026. Ce rapport s’adresse à l’équipe et au formateur. Il reprend les rubriques du sujet et s’appuie sur les sources publiées, les contributions individuelles et les résultats historiques disponibles.
 
 ## 1. Objectif
 
@@ -18,29 +18,31 @@ La [matrice des exigences](exigences-validation.md) relie chaque attente du suje
 
 Le déploiement comprend une VM hôte Ubuntu, Nginx, FastAPI, SQLite, libvirt et QEMU. Le frontend principal utilise React/TypeScript. L’extension Infrastructure est chargée par le point d’entrée applicatif dédié.
 
-Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les contributions d’Ahmed, d’Enzo et de Suzy sont détaillées dans [le document dédié](contributions.md).
+Les composants réutilisés et les développements du projet sont détaillés dans [l’architecture](architecture.md). Les contributions de Rèmi IROKO, d’Ahmed, d’Enzo et de Suzy sont détaillées dans [le document dédié](contributions.md).
 
 ## 4. Fonctionnalité avancée
 
-La proposition pour la présentation est l’automatisation du déploiement par Cloud-Init, avec préparation des identifiants, du réseau et des disques. Le projet comprend aussi de la supervision et des fonctions réseau avancées.
+La fonctionnalité avancée mise en avant est l’automatisation du déploiement par Cloud-Init, avec préparation des identifiants, du réseau et des disques. Le projet comprend aussi de la supervision et des fonctions réseau avancées.
 
-Le choix définitif de la fonctionnalité mise en avant reste à confirmer par l’équipe. Sa démonstration devra montrer le résultat dans une VM réelle et les limites rencontrées.
+La présentation aborde également la supervision ciblée, les alertes et QEMU Guest Agent. Les limites sont précisées dans les documents techniques.
 
 ## 5. Livrables obligatoires
 
 ### Vidéo de présentation
 
-Durée maximale de 15 minutes. Chaque membre doit prendre la parole. La vidéo présentera le projet, l’architecture, les tâches, une démonstration réelle, une erreur volontaire, les tests, les difficultés, les limites et le bilan IA. Un [déroulé proposé](video.md) est disponible.
+La vidéo est réalisée. Elle présente la plateforme, le déploiement depuis un template, le stockage, les réseaux et leur topologie, Infrastructure, la supervision, les alertes, le RBAC et QEMU Guest Agent. Le [résumé thématique](video.md) décrit son contenu.
+
+[Voir la vidéo de présentation](https://youtu.be/rztVNNmVIwA)
 
 ### Dépôt GitHub
 
 Le dépôt doit être accessible au formateur et contenir le code source complet, les instructions d’installation et de lancement, les configurations nécessaires, un schéma d’architecture, les tests, un exemple de journal anonymisé, les limites, les contributions et le bilan IA.
 
-Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo et l’extrait réel de journal anonymisé restent à finaliser. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
+Le dépôt public est publié avec le backend, les sources frontend réunies, Infrastructure, les tests et les modèles hôte. Le lien public doit être transmis au formateur. La vidéo est réalisée et son lien est intégré au dépôt. Un extrait réel de journal anonymisé reste à joindre. Le [plan du dépôt](organisation-depot.md) décrit le contenu actuel.
 
 ## 6. Bilan des IA utilisées
 
-Chaque membre a travaillé avec son outil IA. Enzo a utilisé Antigravity, Ahmed Codex et Suzy Claude pour les idées, prompts et premiers éléments documentaires. La rédaction, la structuration et la revue de la documentation assemblée utilisent Project Documentation OS dans Codex. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
+Ahmed, Enzo et Suzy ont travaillé avec leurs outils IA. Enzo a utilisé Antigravity, Ahmed Codex et Suzy Claude pour les idées, prompts et premiers éléments documentaires. La rédaction, la structuration et la revue de la documentation assemblée utilisent Project Documentation OS dans Codex. Le détail des modèles, agents, exécutions, tokens et dépenses est présenté dans le [bilan IA](bilan-ia.md). Les données inaccessibles sont indiquées « non disponible ».
 
 ## 7. Évaluation
 
@@ -49,7 +51,7 @@ Chaque membre a travaillé avec son outil IA. Enzo a utilisé Antigravity, Ahmed
 | Architecture et compréhension | 3 | Architecture et présentation orale |
 | Fonctionnement réel | 7 | Démonstration et preuves de validation |
 | Sécurité et traçabilité | 3 | Rôles, confirmations, audit et journal anonymisé |
-| Fonctionnalité avancée | 2 | Déploiement automatisé proposé |
+| Fonctionnalité avancée | 2 | Déploiement automatisé Cloud-Init |
 | Qualité technique et documentation | 2 | Sources, tests et guides |
 | Vidéo | 2 | Vidéo de 15 minutes maximum |
 | Organisation et contributions | 1 | Contributions individuelles |
@@ -66,6 +68,6 @@ Ces points reprennent le barème du sujet. Ils ne constituent pas une auto-éval
 
 ## État de la remise
 
-La structure documentaire couvre les rubriques du sujet. Le dépôt privé et les sources sont présents sur GitHub. La couverture des fonctionnalités dans le code est distincte de leur validation finale sur le commit remis. Les résultats historiques, les validations attendues et les limites sont centralisés dans [la matrice de validation](exigences-validation.md) et [l’audit](audit-documentation.md).
+La structure documentaire couvre les rubriques du sujet. Le dépôt public et les sources sont présents sur GitHub. La couverture des fonctionnalités dans le code est distincte de leur validation finale sur le commit remis. Les résultats historiques, les validations attendues et les limites sont centralisés dans [la matrice de validation](exigences-validation.md) et [l’audit](audit-documentation.md).
 
-Le bilan d’Enzo détaille son travail sur le backend initial et les métriques Antigravity. Les coûts du groupe restent à consolider. Le choix de la fonctionnalité avancée filmée et la répartition des interventions restent à approuver par l’équipe.
+Le bilan d’Enzo détaille son travail sur le backend initial et les métriques Antigravity. Les coûts du groupe restent à consolider. La vidéo est réalisée et référencée. Les données non disponibles restent explicites dans le bilan IA.
